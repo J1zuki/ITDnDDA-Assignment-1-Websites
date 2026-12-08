@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CampusWall AR - Login</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="website-container">
+        <!-- Navigation Bar -->
+        <header class="navbar">
+            <a href="login.html" class="logo">
+                CampusWall<span> AR.</span>
+            </a>
+
+            <div class="nav-text">
+                DISCOVER · CONNECT · CREATE
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <!-- Left Branding Section -->
+            <section class="brand-section">
+
+                <p class="eyebrow">
+                    YOUR CAMPUS, REIMAGINED.
+                </p>
+
+                <h1>
+                    Every place<br>
+                    has a story.
+                </h1>
+
+                <p class="brand-description">
+                    Discover hidden messages, leave your mark
+                    and experience your campus through
+                    augmented reality.
+                </p>
+
+                <!-- Decorative AR Notes -->
+                <div class="note-container">
+
+                    <div class="sticky-note note-one">
+                        <span>✦</span>
+                        <p>Leave a little inspiration.</p>
+                    </div>
+
+                    <div class="sticky-note note-two">
+                        <span>♡</span>
+                        <p>Memories live here.</p>
+                    </div>
+
+                </div>
+
+                <p class="brand-footer">
+                    EXPLORE BEYOND WHAT YOU SEE.
+                </p>
+
+            </section>
+
+            <!-- Right Authentication Section -->
+            <section class="auth-section">
+
+                <!-- Login Form -->
+                <form id="loginForm">
+
+                    <p class="eyebrow">
+                        LET'S GET CONNECTED
+                    </p>
+
+                    <h2>Welcome back!</h2>
+
+                    <p class="subtitle">
+                        Sign in to continue your campus journey.
+                    </p>
+
+                    <label for="loginEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="forgot-password"
+                        id="forgotPassword">
+                        Forgot password?
+                    </button>
+
+                    <p id="loginMessage"
+                        class="message"
+                        aria-live="polite">
+                    </p>
+
+                    <button type="submit" class="main-button">
+                        Log in
+                    </button>
+
+                    <p class="switch-text">
+                        New to CampusWall?
+
+                        <button type="button"
+                            class="text-button"
+                            id="showSignup">
+                            Sign up
+                        </button>
+                    </p>
+
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signupForm" hidden>
+
+                    <p class="eyebrow">
+                        LEAVE YOUR MARK
+                    </p>
+
+                    <h2>Join the wall.</h2>
+
+                    <p class="subtitle">
+                        Create an account and start exploring.
+                    </p>
+
+                    <label for="signupName">
+                        Display name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                        autocomplete="nickname"
+                        maxlength="50"
+                        required>
+
+                    <label for="signupEmail">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required>
+
+                    <p id="signupMessage"
+                        class="message"
+                        aria-live="polite">
+                    </p>
+
+                    <button type="submit" class="main-button">
+                        Create account
+                    </button>
+
+                    <p class="switch-text">
+                        Already have an account?
+
+                        <button type="button"
+                            class="text-button"
+                            id="showLogin">
+                            Log in
+                        </button>
+                    </p>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <!-- Website Footer -->
+        <footer>
+            CampusWall AR © 2026 · Leave your mark.
+        </footer>
+
+    </div>
+
+    <!-- Connect Firebase Authentication Script -->
+    <script type="module" src="../js/auth.js"></script>
+
+</body>
+</html>

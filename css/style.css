@@ -1,0 +1,434 @@
+
+/* =========================
+   CAMPUSWALL COLOUR PALETTE
+   ========================= */
+
+:root {
+    --coral: #EF503E;
+    --cream: #FCEECC;
+    --blue: #456EAD;
+    --dark: #39332D;
+    --light-cream: #FFF7E6;
+    --muted: #756A5E;
+    --border: #C7B89E;
+}
+
+/* Reset default browser styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background-color: var(--coral);
+    color: var(--dark);
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+.website-container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--cream);
+    box-shadow: 0 20px 60px rgba(57, 51, 45, 0.12);
+}
+
+/* =========================
+   NAVIGATION BAR
+   ========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--cream);
+    padding: 24px 40px;
+}
+
+.logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    font-style: italic;
+
+    color: var(--coral);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-text {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* =========================
+   MAIN AUTHENTICATION LAYOUT
+   ========================= */
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 650px;
+}
+
+/* =========================
+   LEFT BRANDING SECTION
+   ========================= */
+
+.brand-section {
+    background-color: var(--blue);
+    color: var(--cream);
+
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.brand-section h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+.brand-description {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 380px;
+}
+
+/* Decorative sticky notes */
+
+.note-container {
+    position: relative;
+    height: 220px;
+    margin-top: 35px;
+}
+
+.sticky-note {
+    position: absolute;
+    width: 155px;
+    min-height: 155px;
+    padding: 20px;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.4;
+
+    box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.sticky-note span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.note-one {
+    background-color: var(--cream);
+    color: var(--blue);
+    transform: rotate(-10deg);
+    left: 10px;
+    top: 15px;
+}
+
+.note-two {
+    background-color: var(--coral);
+    color: var(--dark);
+    transform: rotate(10deg);
+    left: 145px;
+    top: 45px;
+}
+
+.sticky-note:hover {
+    transform: rotate(0deg) translateY(-8px);
+    z-index: 2;
+}
+
+.brand-footer {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   RIGHT LOGIN SECTION
+   ========================= */
+
+.auth-section {
+    background-color: var(--cream);
+    padding: 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-section .eyebrow {
+    color: var(--blue);
+}
+
+.auth-section h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--coral);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Input fields */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background-color: var(--light-cream);
+    color: var(--dark);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(69, 110, 173, 0.15);
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.main-button {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 50px;
+
+    background-color: var(--blue);
+    color: var(--cream);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    margin-top: 15px;
+    transition: 0.2s ease;
+}
+
+.main-button:hover {
+    background-color: #365A92;
+    transform: translateY(-2px);
+}
+
+.main-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.forgot-password {
+    display: block;
+    margin-left: auto;
+    margin-top: 12px;
+
+    background: none;
+    border: none;
+
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.switch-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.text-button {
+    color: #B53525;
+    background: none;
+    border: none;
+
+    font-size: inherit;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.text-button:hover,
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   ERROR AND SUCCESS MESSAGES
+   ========================= */
+
+.message {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 12px;
+    color: #B53525;
+}
+
+.message.success {
+    color: #276749;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    padding: 20px;
+    text-align: center;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================
+   HOME PAGE
+   ========================= */
+
+.home-content {
+    min-height: 500px;
+    padding: 70px 40px;
+    text-align: center;
+}
+
+.home-content h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 45px;
+    color: var(--coral);
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    line-height: 1.8;
+}
+
+.home-content .main-button {
+    max-width: 240px;
+    margin-top: 30px;
+}
+
+/* =========================
+   RESPONSIVE MOBILE DESIGN
+   ========================= */
+
+@media screen and (max-width: 800px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-text {
+        display: none;
+    }
+
+    .brand-section {
+        padding: 35px;
+    }
+
+    .auth-section {
+        padding: 35px;
+    }
+
+    .auth-section h2 {
+        font-size: 35px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .brand-section,
+    .auth-section {
+        padding: 24px;
+    }
+
+    .sticky-note {
+        width: 120px;
+        min-height: 130px;
+        font-size: 15px;
+    }
+
+    .note-two {
+        left: 110px;
+    }
+
+    .note-container {
+        height: 190px;
+    }
+}

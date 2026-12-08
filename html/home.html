@@ -1,33 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusWall - Home</title>
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CampusWall AR - Home</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-    <script type="module">
-        // Import the functions you need from the SDKs you need
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        // TODO: Add SDKs for Firebase products that you want to use
-        // https://firebase.google.com/docs/web/setup#available-libraries
+    <div class="website-container" id="mainContent" hidden>
+        <!-- Navigation Bar -->
+        <header class="navbar">
+            <a href="home.html" class="logo">
+                CampusWall<span> AR.</span>
+            </a>
 
-        // Your web app's Firebase configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyDs5UUo-uC6VkI154tU9mVC1IwCCh8bsnQ",
-            authDomain: "itd-and-dda---assignment-1.firebaseapp.com",
-            databaseURL: "https://itd-and-dda---assignment-1-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "itd-and-dda---assignment-1",
-            storageBucket: "itd-and-dda---assignment-1.firebasestorage.app",
-            messagingSenderId: "740278820353",
-            appId: "1:740278820353:web:d7f3244e7f3a75d2d5ea00"
-        };
+            <p class="nav-text">
+                YOUR CAMPUS, REIMAGINED.
+            </p>
+        </header>
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-    </script>
+        <!-- Main Content -->
+        <main class="home-content">
+            <p class="eyebrow">
+                YOUR JOURNEY STARTS HERE
+            </p>
+
+            <h1>
+                Welcome, <span id="userName">Explorer</span>!
+            </h1>
+
+            <p id="userEmail"></p>
+            <br>
+            <p>
+                Discover hidden stories, explore campus locations
+                and leave meaningful AR notes for others.
+            </p>
+
+            <button id="logoutButton" class="main-button">
+                Log out
+            </button>
+
+            <p id="homeMessage" class="message"></p>
+
+        </main>
+
+        <footer>
+            CampusWall AR © 2026 · Leave your mark.
+        </footer>
+    </div>
+
+    <p id="loadingMessage">Loading CampusWall AR...</p>
+    <script type="module" src="../js/home.js"></script>
+
 </body>
-
 </html>
