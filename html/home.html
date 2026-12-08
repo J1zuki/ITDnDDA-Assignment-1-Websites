@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,118 +10,429 @@
 
     <title>CampusWall AR - Home</title>
 
-    <!-- Connect CSS -->
+    <!-- Main CSS -->
     <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Home Page CSS -->
+    <link rel="stylesheet" href="../css/home.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,700&display=swap"
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,700&display=swap"
         rel="stylesheet">
 </head>
 
-<body>
+<body class="home-page">
     <!-- Hide content until Firebase verifies the user -->
     <div class="website-container" id="mainContent" hidden>
         <!-- =========================
-             NAVIGATION BAR
+             01. NAVIGATION BAR
              ========================= -->
-
         <header class="main-navbar">
             <!-- Left Navigation -->
             <nav class="nav-left" aria-label="Campus navigation">
 
-                <a href="about.html">
-                    About Us
-                </a>
+                <a href="about.html">About Us</a>
 
-                <a href="locations.html">
-                    Locations
-                </a>
-
+                <a href="locations.html">Locations</a>
             </nav>
 
             <!-- Centre Logo -->
-            <!-- Clicking the logo returns to the home page -->
-            <a href="home.html" class="logo"
+            <a href="home.html"
+                class="logo"
                 aria-label="CampusWall AR Home">
 
                 CampusWall<span> AR.</span>
-
             </a>
 
             <!-- Right Navigation -->
-            <nav class="nav-right" aria-label="Community navigation">
+            <nav class="nav-right"
+                aria-label="Community navigation">
 
-                <a href="wall.html">
-                    Community Wall
-                </a>
+                <a href="wall.html">Community Wall</a>
 
-                <a href="profile.html">
-                    Profile
-                </a>
-
+                <a href="profile.html">Profile</a>
             </nav>
-
         </header>
 
 
-        <!-- =========================
-             MAIN CONTENT
-             ========================= -->
+        <main>
+            <!-- =========================
+                 02. WELCOME SECTION
+                 ========================= -->
+            <section class="welcome-section">
+                <p class="section-label">
+                    YOUR JOURNEY STARTS HERE
+                </p>
 
-        <main class="home-content">
+                <!-- Firebase User Name -->
+                <h2>
+                    Welcome, <span id="userName">Explorer</span>!
+                </h2>
 
-            <p class="eyebrow">
-                YOUR JOURNEY STARTS HERE
-            </p>
+                <!-- Firebase User Email -->
+                <p id="userEmail"></p>
 
-            <!-- Display Firebase user's name -->
-            <h1>
-                Welcome, <span id="userName">Explorer</span>!
-            </h1>
+                <p class="welcome-description">
+                    Your campus. Your story.
+                    Make every moment meaningful.
+                </p>
+            </section>
 
-            <!-- Display Firebase user's email -->
-            <p id="userEmail"></p>
 
-            <br>
+            <!-- =========================
+                 03. HERO BANNER
+                 ========================= -->
+            <section class="hero-banner">
 
-            <!-- Website introduction -->
-            <p>
-                Discover hidden stories, explore campus locations
-                and leave meaningful AR notes for others.
-            </p>
+                <img src="../images/hero.jpg"
+                    alt="Explore the campus with CampusWall AR"
+                    class="hero-image">
+            </section>
 
-            <!-- Firebase logout button -->
-            <button id="logoutButton" class="main-button">
-                Log out
-            </button>
 
-            <!-- Display error messages -->
-            <p id="homeMessage" class="message"
-                aria-live="polite">
-            </p>
+            <!-- =========================
+                 04. INTRODUCTION
+                 ========================= -->
+            <section class="intro-section">
+                <!-- Left Tilted Photograph -->
+                <div class="intro-photo photo-left">
 
+                    <img src="../images/intro-left.jpg"
+                        alt="CampusWall AR mobile experience">
+                </div>
+
+
+                <!-- Introduction Content -->
+                <div class="intro-content">
+                    <div class="sun-symbol" aria-hidden="true">
+                        ✺
+                    </div>
+
+                    <p class="section-label">
+                        DISCOVER · CONNECT · CREATE
+                    </p>
+
+                    <h1>
+                        Every place<br>
+                        has a story.
+                    </h1>
+
+                    <p class="intro-description">
+                        Discover hidden messages,
+                        create meaningful memories
+                        and connect with your campus
+                        through augmented reality.
+                    </p>
+
+                    <a href="about.html" class="retro-button">
+                        Read More
+                    </a>
+                </div>
+
+
+                <!-- Right Tilted Photograph -->
+                <div class="intro-photo photo-right">
+                    <img src="../images/intro-right.jpg"
+                        alt="Meaningful community messages">
+                </div>
+            </section>
+
+
+            <!-- =========================
+                 05. ABOUT SECTION
+                 ========================= -->
+            <section class="about-section">
+                <!-- Branding and Introduction -->
+                <div class="about-content">
+                    <h2 class="brand-logo">
+                        CampusWall AR.
+                    </h2>
+
+                    <p class="brand-tagline">
+                        YOUR CAMPUS, REIMAGINED.
+                    </p>
+
+                    <p>
+                        CampusWall AR brings digital stories
+                        into real-world spaces.
+
+                        Designed for students, our location-based
+                        augmented reality application transforms
+                        familiar campus locations into interactive
+                        spaces filled with meaningful messages
+                        and shared experiences.
+                    </p>
+
+                    <p>
+                        Explore your surroundings,
+                        uncover hidden notes and leave
+                        your own mark for others to discover.
+                    </p>
+
+                    <a href="about.html" class="about-link">
+                        Discover Our Story →
+                    </a>
+                </div>
+
+
+                <!-- AR Application Photograph -->
+                <div class="about-photo">
+                    <img src="../images/about-ar.jpg"
+                        alt="Student discovering augmented reality notes"
+                        loading="lazy">
+                </div>
+            </section>
+
+
+            <!-- =========================
+                 06. HOW IT WORKS
+                 ========================= -->
+            <section class="experience-section">
+
+                <p class="section-label">
+                    A NEW WAY TO EXPERIENCE CAMPUS
+                </p>
+
+                <h2>
+                    Discover. Create. Connect.
+                </h2>
+
+                <p class="section-description">
+
+                    Turn everyday places into meaningful
+                    experiences with three simple steps.
+                </p>
+
+
+                <div class="experience-grid">
+                    <!-- Step 1 -->
+                    <article class="experience-item">
+                        <div class="experience-icon"
+                            aria-hidden="true">
+                            ◎
+                        </div>
+
+                        <p class="step-label">
+                            STEP 01
+                        </p>
+
+                        <h3>Explore</h3>
+
+                        <p>
+                            Visit designated locations
+                            around your campus.
+                        </p>
+                    </article>
+
+
+                    <!-- Step 2 -->
+                    <article class="experience-item">
+                        <div class="experience-icon"
+                            aria-hidden="true">
+                            ✦
+                        </div>
+
+                        <p class="step-label">
+                            STEP 02
+                        </p>
+
+                        <h3>Discover</h3>
+
+                        <p>
+                            Reveal hidden messages
+                            through the AR application.
+                        </p>
+                    </article>
+
+
+                    <!-- Step 3 -->
+                    <article class="experience-item">
+                        <div class="experience-icon"
+                            aria-hidden="true">
+                            ♡
+                        </div>
+
+                        <p class="step-label">
+                            STEP 03
+                        </p>
+
+                        <h3>Connect</h3>
+
+                        <p>
+                            Leave meaningful notes
+                            for others to discover.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- =========================
+                 07. FEATURED LOCATIONS
+                 ========================= -->
+            <section class="locations-section">
+                <p class="section-label">
+                    FIND YOUR NEXT STORY
+                </p>
+
+                <h2>
+                    Places worth exploring.
+                </h2>
+
+                <p class="section-description">
+                    Familiar places. Unexpected discoveries.
+                </p>
+
+
+                <div class="locations-grid">
+                    <!-- Library -->
+                    <a href="locations.html"
+                        class="location-item">
+                        <div class="location-photo">
+
+                            <img src="../images/library.jpg"
+                                alt="Campus library"
+                                loading="lazy">
+
+                        </div>
+
+                        <h3>Library ↗</h3>
+
+                        <p>Ideas and inspiration.</p>
+                    </a>
+
+
+                    <!-- Canteen -->
+                    <a href="locations.html"
+                        class="location-item">
+                        <div class="location-photo">
+                            <img src="../images/canteen.jpg"
+                                alt="Campus canteen"
+                                loading="lazy">
+
+                        </div>
+
+                        <h3>Canteen ↗</h3>
+
+                        <p>Little moments together.</p>
+                    </a>
+
+
+                    <!-- Study Areas -->
+                    <a href="locations.html"
+                        class="location-item">
+                        <div class="location-photo">
+
+                            <img src="../images/study-area.jpg"
+                                alt="Campus study area"
+                                loading="lazy">
+
+                        </div>
+
+                        <h3>Study Areas ↗</h3>
+
+                        <p>Motivation for the day.</p>
+                    </a>
+                </div>
+
+
+                <a href="locations.html" class="retro-button">
+                    Explore Locations
+                </a>
+            </section>
+
+
+            <!-- =========================
+                 08. COMMUNITY WALL
+                 ========================= -->
+            <section class="community-section">
+                <div class="sun-symbol" aria-hidden="true">
+                    ✺
+                </div>
+
+                <p class="section-label">
+                    WORDS THAT BRING US TOGETHER
+                </p>
+
+                <h2>
+                    The community wall.
+                </h2>
+
+                <p class="section-description">
+
+                    A little message can make
+                    someone's day a little better.
+                </p>
+
+
+                <div class="community-notes">
+                    <!-- Blue Note -->
+                    <article class="paper-note note-blue">
+                        <span>✦</span>
+
+                        <p>
+                            Small steps are still progress.
+                        </p>
+
+                        <small>Library · Example note</small>
+                    </article>
+
+
+                    <!-- Coral Note -->
+                    <article class="paper-note note-coral">
+                        <span>♡</span>
+
+                        <p>
+                            Make today a good memory.
+                        </p>
+
+                        <small>Canteen · Example note</small>
+                    </article>
+
+
+                    <!-- Cream Note -->
+                    <article class="paper-note note-cream">
+                        <span>✺</span>
+
+                        <p>
+                            Believe in yourself.
+                            You've got this!
+                        </p>
+
+                        <small>Study Area · Example note</small>
+                    </article>
+                </div>
+
+
+                <a href="wall.html" class="retro-button">
+                    Discover the Wall
+                </a>
+            </section>
         </main>
 
 
         <!-- =========================
-             FOOTER
+             09. SIMPLE FOOTER
              ========================= -->
 
-        <footer>
-            CampusWall AR © 2026 · Leave your mark.
+        <footer class="simple-footer">
+            © 2026 CampusWall AR · Leave your mark.
         </footer>
     </div>
 
-    <!-- Loading message while checking Firebase authentication -->
-    <p id="loadingMessage">
+
+    <!-- Loading Message -->
+    <p id="loadingMessage" aria-live="polite">
         Loading CampusWall AR...
     </p>
 
-    <!-- Connect Firebase Home Script -->
-    <script type="module" src="../js/home.js"></script>
 
+    <!-- Firebase Home Script -->
+    <script type="module" src="../js/home.js"></script>
 </body>
 </html>
