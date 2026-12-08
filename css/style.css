@@ -1,6 +1,11 @@
 
+/* ==================================================
+   CAMPUSWALL AR - WEBSITE STYLESHEET
+   ================================================== */
+
+
 /* =========================
-   CAMPUSWALL COLOUR PALETTE
+   01. COLOUR PALETTE
    ========================= */
 
 :root {
@@ -11,9 +16,16 @@
     --light-cream: #FFF7E6;
     --muted: #756A5E;
     --border: #C7B89E;
+
+    --dark-blue: #365A92;
+    --error: #B53525;
+    --success: #276749;
 }
 
-/* Reset default browser styling */
+
+/* =========================
+   02. RESET DEFAULT STYLING
+   ========================= */
 
 * {
     margin: 0;
@@ -25,12 +37,18 @@
     display: none !important;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "DM Sans", Arial, sans-serif;
+
     background-color: var(--coral);
     color: var(--dark);
 
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -41,13 +59,18 @@ body {
 .website-container {
     width: 100%;
     max-width: 1200px;
+
     background-color: var(--cream);
+
     box-shadow: 0 20px 60px rgba(57, 51, 45, 0.12);
 }
 
+
 /* =========================
-   NAVIGATION BAR
+   03. LOGIN NAVIGATION BAR
    ========================= */
+
+/* Used by the login and sign-up page */
 
 .navbar {
     display: flex;
@@ -55,6 +78,7 @@ body {
     align-items: center;
 
     background-color: var(--cream);
+
     padding: 24px 40px;
 }
 
@@ -78,18 +102,170 @@ body {
     font-weight: 600;
 }
 
+
 /* =========================
-   MAIN AUTHENTICATION LAYOUT
+   04. MAIN WEBSITE NAVIGATION
+   ========================= */
+
+/* Used by the home, about, locations,
+   community wall and profile pages */
+
+.main-navbar {
+    display: grid;
+
+    /* Left menu, centre logo, right menu */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 30px;
+
+    background-color: var(--cream);
+
+    padding: 25px 40px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* Left and right navigation sections */
+
+.nav-left,
+.nav-right {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(16px, 2.5vw, 35px);
+}
+
+
+/* Navigation links */
+
+.nav-left a,
+.nav-right a {
+    position: relative;
+
+    color: var(--dark);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+
+/* Change text colour when hovering */
+
+.nav-left a:hover,
+.nav-right a:hover {
+    color: var(--coral);
+}
+
+
+/* Animated underline */
+
+.nav-left a::after,
+.nav-right a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: var(--coral);
+
+    transition: width 0.3s ease;
+}
+
+
+/* Display underline on hover */
+
+.nav-left a:hover::after,
+.nav-right a:hover::after {
+    width: 100%;
+}
+
+
+/* Keyboard navigation focus */
+
+.nav-left a:focus-visible,
+.nav-right a:focus-visible,
+.main-navbar .logo:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 6px;
+}
+
+
+/* Centre website logo */
+
+.main-navbar .logo {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 32px;
+    font-weight: 700;
+    font-style: italic;
+
+    color: var(--coral);
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: transform 0.3s ease;
+}
+
+.main-navbar .logo span {
+    color: var(--blue);
+}
+
+
+/* Enlarge the logo slightly on hover */
+
+.main-navbar .logo:hover {
+    transform: scale(1.04);
+}
+
+
+/* Highlight the currently active page */
+
+.nav-left a.active,
+.nav-right a.active {
+    color: var(--coral);
+}
+
+.nav-left a.active::after,
+.nav-right a.active::after {
+    width: 100%;
+}
+
+
+/* =========================
+   05. AUTHENTICATION LAYOUT
    ========================= */
 
 .auth-container {
     display: grid;
+
     grid-template-columns: 1fr 1fr;
+
     min-height: 650px;
 }
 
+
 /* =========================
-   LEFT BRANDING SECTION
+   06. LEFT BRANDING SECTION
    ========================= */
 
 .brand-section {
@@ -97,6 +273,7 @@ body {
     color: var(--cream);
 
     padding: 60px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -107,84 +284,118 @@ body {
 .eyebrow {
     font-size: 11px;
     font-weight: 700;
+
     letter-spacing: 3px;
+
     margin-bottom: 20px;
 }
 
 .brand-section h1 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: clamp(38px, 5vw, 65px);
     font-weight: 500;
+
     line-height: 1.12;
+
     margin-bottom: 24px;
 }
 
 .brand-description {
     font-size: 15px;
     line-height: 1.8;
+
     max-width: 380px;
 }
 
-/* Decorative sticky notes */
+
+/* =========================
+   07. DECORATIVE STICKY NOTES
+   ========================= */
 
 .note-container {
     position: relative;
+
     height: 220px;
+
     margin-top: 35px;
 }
 
 .sticky-note {
     position: absolute;
+
     width: 155px;
     min-height: 155px;
+
     padding: 20px;
 
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 18px;
     line-height: 1.4;
 
     box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.12);
+
     transition: transform 0.3s ease;
 }
 
 .sticky-note span {
     display: block;
+
     font-size: 28px;
+
     margin-bottom: 10px;
 }
+
+
+/* Cream sticky note */
 
 .note-one {
     background-color: var(--cream);
     color: var(--blue);
+
     transform: rotate(-10deg);
+
     left: 10px;
     top: 15px;
 }
 
+
+/* Coral sticky note */
+
 .note-two {
     background-color: var(--coral);
     color: var(--dark);
+
     transform: rotate(10deg);
+
     left: 145px;
     top: 45px;
 }
 
+
+/* Sticky note hover animation */
+
 .sticky-note:hover {
     transform: rotate(0deg) translateY(-8px);
+
     z-index: 2;
 }
 
 .brand-footer {
     font-size: 10px;
+
     letter-spacing: 2px;
 }
 
+
 /* =========================
-   RIGHT LOGIN SECTION
+   08. RIGHT LOGIN SECTION
    ========================= */
 
 .auth-section {
     background-color: var(--cream);
+
     padding: 60px;
 
     display: flex;
@@ -198,23 +409,33 @@ body {
 
 .auth-section h2 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 42px;
     font-weight: 500;
+
     color: var(--coral);
+
     margin-bottom: 12px;
 }
 
 .subtitle {
     font-size: 14px;
+
     color: var(--muted);
+
     line-height: 1.6;
+
     margin-bottom: 30px;
 }
 
-/* Input fields */
+
+/* =========================
+   09. INPUT FIELDS
+   ========================= */
 
 label {
     display: block;
+
     font-size: 13px;
     font-weight: 600;
 
@@ -224,6 +445,7 @@ label {
 
 input {
     width: 100%;
+
     padding: 15px 16px;
 
     border: 1px solid var(--border);
@@ -236,25 +458,36 @@ input {
     font-size: 14px;
 
     outline: none;
+
     transition: 0.2s ease;
 }
 
+
+/* Highlight the selected input field */
+
 input:focus {
     border-color: var(--blue);
+
     box-shadow: 0 0 0 3px rgba(69, 110, 173, 0.15);
 }
 
+
 /* =========================
-   BUTTONS
+   10. BUTTONS
    ========================= */
 
 button {
     font-family: inherit;
+
     cursor: pointer;
 }
 
+
+/* Main blue button */
+
 .main-button {
     width: 100%;
+
     padding: 15px;
 
     border: none;
@@ -267,45 +500,77 @@ button {
     font-weight: 700;
 
     margin-top: 15px;
+
     transition: 0.2s ease;
 }
 
+
+/* Main button hover animation */
+
 .main-button:hover {
-    background-color: #365A92;
+    background-color: var(--dark-blue);
+
     transform: translateY(-2px);
 }
 
+
+/* Disabled button */
+
 .main-button:disabled {
     opacity: 0.6;
+
     cursor: wait;
+
     transform: none;
 }
 
+
+/* Keyboard focus */
+
+button:focus-visible {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: 4px;
+}
+
+
+/* Forgot password button */
+
 .forgot-password {
     display: block;
+
     margin-left: auto;
     margin-top: 12px;
 
     background: none;
+
     border: none;
 
     font-size: 12px;
+
     color: var(--blue);
 }
 
+
+/* Switch between login and sign-up */
+
 .switch-text {
     text-align: center;
+
     font-size: 13px;
+
     margin-top: 24px;
 }
 
 .text-button {
-    color: #B53525;
+    color: var(--error);
+
     background: none;
+
     border: none;
 
     font-size: inherit;
     font-weight: 700;
+
     margin-left: 4px;
 }
 
@@ -314,48 +579,61 @@ button {
     text-decoration: underline;
 }
 
+
 /* =========================
-   ERROR AND SUCCESS MESSAGES
+   11. ERROR AND SUCCESS
+   MESSAGES
    ========================= */
 
 .message {
     font-size: 13px;
+
     line-height: 1.5;
+
     margin-top: 12px;
-    color: #B53525;
+
+    color: var(--error);
 }
 
 .message.success {
-    color: #276749;
+    color: var(--success);
 }
 
-/* =========================
-   FOOTER
-   ========================= */
+#loadingMessage {
+    color: var(--cream);
 
-footer {
-    padding: 20px;
+    font-size: 14px;
+    font-weight: 600;
+
     text-align: center;
 
-    font-size: 11px;
     letter-spacing: 1px;
-    border-top: 1px solid var(--border);
 }
 
+
 /* =========================
-   HOME PAGE
+   12. HOME PAGE
    ========================= */
 
 .home-content {
     min-height: 500px;
+
     padding: 70px 40px;
+
     text-align: center;
+}
+
+.home-content .eyebrow {
+    margin-bottom: 25px;
 }
 
 .home-content h1 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 45px;
+
     color: var(--coral);
+
     margin-bottom: 20px;
 }
 
@@ -363,13 +641,82 @@ footer {
     line-height: 1.8;
 }
 
+#userEmail {
+    color: var(--muted);
+
+    font-size: 15px;
+
+    overflow-wrap: anywhere;
+}
+
 .home-content .main-button {
     max-width: 240px;
+
     margin-top: 30px;
 }
 
+
 /* =========================
-   RESPONSIVE MOBILE DESIGN
+   13. FOOTER
+   ========================= */
+
+footer {
+    padding: 20px;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    background-color: var(--cream);
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* ==================================================
+   14. RESPONSIVE DESIGN
+   ================================================== */
+
+
+/* =========================
+   SMALL DESKTOP / TABLET
+   ========================= */
+
+@media screen and (max-width: 1100px) {
+
+    .main-navbar {
+        padding: 25px 20px;
+
+        gap: 15px;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 18px;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        font-size: 10px;
+
+        letter-spacing: 1px;
+    }
+
+    .main-navbar .logo {
+        font-size: 26px;
+    }
+
+    .brand-section,
+    .auth-section {
+        padding: 40px;
+    }
+}
+
+
+/* =========================
+   TABLET / MOBILE
    ========================= */
 
 @media screen and (max-width: 800px) {
@@ -377,6 +724,8 @@ footer {
     body {
         padding: 18px;
     }
+
+    /* Login and sign-up layout */
 
     .auth-container {
         grid-template-columns: 1fr;
@@ -405,7 +754,62 @@ footer {
     .auth-section h2 {
         font-size: 35px;
     }
+
+
+    /* Main website navigation */
+
+    .main-navbar {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 20px;
+
+        padding: 20px 15px;
+    }
+
+    /* Move logo above navigation links */
+
+    .main-navbar .logo {
+        grid-column: 1 / -1;
+        grid-row: 1;
+
+        font-size: 30px;
+    }
+
+    .nav-left {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .nav-right {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .nav-left,
+    .nav-right {
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    /* Home page */
+
+    .home-content {
+        min-height: 450px;
+
+        padding: 50px 25px;
+    }
+
+    .home-content h1 {
+        font-size: 36px;
+    }
 }
+
+
+/* =========================
+   SMALL MOBILE DEVICES
+   ========================= */
 
 @media screen and (max-width: 400px) {
 
@@ -421,6 +825,9 @@ footer {
     .sticky-note {
         width: 120px;
         min-height: 130px;
+
+        padding: 15px;
+
         font-size: 15px;
     }
 
@@ -430,5 +837,64 @@ footer {
 
     .note-container {
         height: 190px;
+    }
+
+
+    /* Mobile navigation */
+
+    .main-navbar {
+        padding: 18px 10px;
+
+        gap: 15px;
+    }
+
+    .main-navbar .logo {
+        font-size: 26px;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 12px;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        font-size: 10px;
+
+        letter-spacing: 0.5px;
+    }
+
+
+    /* Mobile home page */
+
+    .home-content {
+        padding: 40px 20px;
+    }
+
+    .home-content h1 {
+        font-size: 30px;
+    }
+
+    footer {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION ACCESSIBILITY
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
     }
 }
