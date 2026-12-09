@@ -1,3 +1,8 @@
+
+/* =========================
+   0. COLOUR VARIABLES
+   ========================= */
+
 .wall-page {
     --coral: #EF503E;
     --cream: #FCEECC;
@@ -7,67 +12,114 @@
     --border: #C7B89E;
     --heading-red: #B53525;
     --gold: #F5B841;
+
     --wood-light: #D99B66;
     --wood-dark: #9A6338;
+
     --cork-base: #C99A6B;
     --cork-dark: #B58454;
 }
 
+
+/* =========================
+   1. GENERAL PAGE STYLING
+   ========================= */
+
 body.wall-page {
     display: block;
+
     margin: 0;
     padding: 0;
+
     min-height: 100vh;
+
     background-color: var(--cream);
     color: var(--dark);
+
     font-family: "DM Sans", Arial, sans-serif;
     line-height: 1.65;
+
     overflow-x: hidden;
+}
+
+.wall-page *,
+.wall-page *::before,
+.wall-page *::after {
+    box-sizing: border-box;
 }
 
 .wall-page .website-container {
     width: 100%;
     max-width: none;
+
     margin: 0;
+
     background-color: var(--cream);
+
     overflow: hidden;
 }
 
+
 /* =========================
-   1. NAVIGATION BAR
+   2. NAVIGATION BAR
    ========================= */
 
 .wall-page .main-navbar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
     align-items: center;
+
     gap: 25px;
+
     padding: 28px 45px;
+
     background-color: var(--cream);
+
     border-bottom: none;
 }
+
+
+/* Left and Right Navigation */
 
 .wall-page .nav-left,
 .wall-page .nav-right {
     display: flex;
+
     align-items: center;
     justify-content: space-evenly;
+
     gap: 20px;
 }
+
+
+/* Navigation Links */
 
 .wall-page .nav-left a,
 .wall-page .nav-right a {
     position: relative;
+
     font-family: Georgia, serif;
     font-size: 12px;
     font-weight: 400;
+
     letter-spacing: 0.5px;
     text-transform: uppercase;
+
     color: var(--dark);
+
     text-decoration: none;
     white-space: nowrap;
+
     transition: color 0.3s ease;
 }
+
+
+/* Navigation Hover & Active State */
 
 .wall-page .nav-left a:hover,
 .wall-page .nav-right a:hover,
@@ -76,15 +128,23 @@ body.wall-page {
     color: var(--heading-red);
 }
 
+
+/* Navigation Underline Animation */
+
 .wall-page .nav-left a::after,
 .wall-page .nav-right a::after {
     content: "";
+
     position: absolute;
+
     left: 0;
     bottom: -6px;
+
     width: 0;
     height: 2px;
+
     background-color: var(--coral);
+
     transition: width 0.3s ease;
 }
 
@@ -95,15 +155,23 @@ body.wall-page {
     width: 100%;
 }
 
+
+/* Website Logo */
+
 .wall-page .main-navbar .logo {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 35px;
     font-weight: 700;
     font-style: italic;
+
     text-align: center;
+
     color: var(--coral);
+
     text-decoration: none;
     white-space: nowrap;
+
     transition: transform 0.3s ease;
 }
 
@@ -115,99 +183,246 @@ body.wall-page {
     transform: scale(1.04);
 }
 
+
 /* =========================
-   2. HEADER & CORKBOARD LAYOUT
+   3. COMMUNITY WALL HEADER
    ========================= */
 
 .wall-page .wall-header {
     text-align: center;
+
     padding: 40px 24px 24px;
 }
+
+
+/* Small Header Label */
 
 .wall-page .wall-eyebrow {
     font-size: 11px;
     font-weight: 700;
+
     letter-spacing: 2px;
+
     color: var(--blue);
+
     margin-bottom: 10px;
 }
+
+
+/* Main Page Title */
 
 .wall-page .wall-header h1 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: clamp(34px, 5vw, 52px);
     font-weight: 700;
+
     color: var(--heading-red);
+
     margin-bottom: 10px;
 }
 
+
+/* Page Description */
+
 .wall-page .wall-subtitle {
     max-width: 600px;
+
     margin: 0 auto;
+
     font-family: Georgia, serif;
     font-size: 14px;
+
     line-height: 1.75;
+
+    color: var(--dark);
 }
+
+
+/* =========================
+   4. CORKBOARD MAIN LAYOUT
+   ========================= */
 
 .wall-page .wall-board-layout {
     max-width: 1140px;
+
     margin: 0 auto;
+
     padding: 16px 28px 40px;
+
     display: grid;
-    grid-template-columns: 1.4fr 0.9fr;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 0.9fr);
+
     gap: 32px;
+
     align-items: stretch;
 }
 
-/* Wooden frame around the cork surface */
+
+/* =========================
+   5. WOODEN CORKBOARD FRAME
+   ========================= */
+
 .wall-page .corkboard-frame {
+    position: relative;
+
     display: flex;
     flex-direction: column;
-    height: 100%;
-    background: linear-gradient(145deg, var(--wood-light), var(--wood-dark));
+
+    min-width: 0;
+    min-height: 760px;
+
     padding: 16px;
+
+    background: linear-gradient(
+        145deg,
+        var(--wood-light),
+        var(--wood-dark)
+    );
+
     border-radius: 10px;
+
     box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
 }
 
-/* Scrollable cork area */
+
+/* Scrollable Corkboard Surface */
+
 .wall-page .corkboard-surface {
-    flex: 1;
-    min-height: 680px;
-    max-height: 760px;
+    position: absolute;
+
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+
     overflow-y: auto;
+    overflow-x: hidden;
+
     padding: 24px;
+
     border-radius: 4px;
+
     background-color: var(--cork-base);
+
     background-image:
-        radial-gradient(rgba(65, 35, 10, 0.16) 1px, transparent 0),
-        radial-gradient(rgba(255, 245, 225, 0.14) 1px, transparent 0),
-        linear-gradient(180deg, var(--cork-base), var(--cork-dark));
-    background-size: 14px 14px, 21px 21px, 100% 100%;
-    background-position: 0 0, 7px 7px, 0 0;
-    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.25);
+        radial-gradient(
+            rgba(65, 35, 10, 0.16) 1px,
+            transparent 0
+        ),
+
+        radial-gradient(
+            rgba(255, 245, 225, 0.14) 1px,
+            transparent 0
+        ),
+
+        linear-gradient(
+            180deg,
+            var(--cork-base),
+            var(--cork-dark)
+        );
+
+    background-size:
+        14px 14px,
+        21px 21px,
+        100% 100%;
+
+    background-position:
+        0 0,
+        7px 7px,
+        0 0;
+
+    box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.25);
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--wood-dark)
+        var(--cork-base);
 }
+
+
+/* Custom Scrollbar */
+
+.wall-page .corkboard-surface::-webkit-scrollbar {
+    width: 8px;
+}
+
+.wall-page .corkboard-surface::-webkit-scrollbar-track {
+    background: var(--cork-base);
+
+    border-radius: 10px;
+}
+
+.wall-page .corkboard-surface::-webkit-scrollbar-thumb {
+    background: var(--wood-dark);
+
+    border-radius: 10px;
+}
+
+.wall-page .corkboard-surface::-webkit-scrollbar-thumb:hover {
+    background: #754526;
+}
+
+
+/* =========================
+   6. STICKY NOTE GRID
+   ========================= */
 
 .wall-page .notes-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 22px;
+
+    align-content: start;
 }
+
+
+/* Individual Sticky Note */
 
 .wall-page .postit-note {
     position: relative;
+
     display: flex;
     flex-direction: column;
+
     align-items: flex-start;
+
     text-align: left;
+
+    width: 100%;
+    min-width: 0;
+
     min-height: 195px;
+
     padding: 22px 18px 16px;
+
     border: none;
     border-radius: 2px;
+
     color: var(--dark);
+
+    font-family: "DM Sans", Arial, sans-serif;
+
     cursor: pointer;
-    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.2);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    box-shadow:
+        4px 6px 12px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
+
+/* Natural Sticky Note Rotation */
 
 .wall-page .postit-note:nth-child(odd) {
     transform: rotate(-1.5deg);
@@ -217,16 +432,46 @@ body.wall-page {
     transform: rotate(1.5deg);
 }
 
+
+/* Sticky Note Hover Animation */
+
 .wall-page .postit-note:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 6px 10px 16px rgba(0, 0, 0, 0.26);
+    transform:
+        rotate(0deg)
+        translateY(-4px);
+
+    box-shadow:
+        6px 10px 16px rgba(0, 0, 0, 0.26);
+
+    z-index: 2;
 }
 
+
+/* Selected Sticky Note */
+
 .wall-page .postit-note.is-selected {
-    transform: rotate(0deg) scale(1.02);
+    transform:
+        rotate(0deg)
+        scale(1.02);
+
     outline: 3px solid var(--dark);
     outline-offset: 2px;
+
+    z-index: 3;
 }
+
+
+/* Keyboard Navigation */
+
+.wall-page .postit-note:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   7. STICKY NOTE COLOURS
+   ========================= */
 
 .wall-page .note-cream {
     background-color: var(--light-cream);
@@ -240,17 +485,30 @@ body.wall-page {
     background-color: #F79A8D;
 }
 
-/* Pushpin */
+
+/* =========================
+   8. STICKY NOTE PUSHPINS
+   ========================= */
+
 .wall-page .pin-head {
     position: absolute;
+
     top: 8px;
     left: 50%;
+
     transform: translateX(-50%);
+
     width: 12px;
     height: 12px;
+
     border-radius: 50%;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.35);
 }
+
+
+/* Pushpin Colours */
 
 .wall-page .pin-red {
     background-color: var(--heading-red);
@@ -264,183 +522,410 @@ body.wall-page {
     background-color: var(--blue);
 }
 
+
+/* =========================
+   9. STICKY NOTE TEXT
+   ========================= */
+
 .wall-page .note-tag {
     font-size: 9px;
     font-weight: 700;
+
     letter-spacing: 1.5px;
+
     margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
 }
+
+
+/* Sticky Note Message Preview */
 
 .wall-page .note-preview {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 18px;
+
     line-height: 1.35;
+
     margin-bottom: 14px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
+
+
+/* Sticky Note Location */
 
 .wall-page .note-meta {
     margin-top: auto;
+
     font-size: 11px;
+
     opacity: 0.85;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
+
 /* =========================
-   3. VIEWER & PIN NOTE FORM
+   10. RIGHT SIDE COLUMN
    ========================= */
 
 .wall-page .wall-side-column {
     display: flex;
     flex-direction: column;
+
+    min-width: 0;
+
     gap: 24px;
 }
+
+
+/* Viewer & Pin Form Cards */
 
 .wall-page .viewer-card,
 .wall-page .pin-form-card {
     background-color: var(--light-cream);
+
     border: 1px solid var(--border);
     border-radius: 12px;
+
     padding: 24px;
-    box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.08);
+
+    box-shadow:
+        6px 8px 0 rgba(0, 0, 0, 0.08);
 }
+
+
+/* =========================
+   11. SELECTED NOTE VIEWER
+   ========================= */
 
 .wall-page .viewer-badge {
     display: inline-block;
+
     background-color: var(--coral);
     color: var(--light-cream);
+
     font-size: 10px;
     font-weight: 700;
+
     letter-spacing: 1.5px;
+
     padding: 4px 10px;
+
     border-radius: 4px;
+
     margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
 }
+
+
+/* Viewer & Form Titles */
 
 .wall-page .viewer-card h2,
 .wall-page .pin-form-card h2 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: 24px;
     font-weight: 700;
+
     color: var(--heading-red);
+
     margin-bottom: 14px;
+
+    overflow-wrap: anywhere;
 }
+
+
+/* Full Note Message */
 
 .wall-page .viewer-message {
     font-family: Georgia, serif;
+
     font-size: 15px;
     line-height: 1.8;
+
     color: var(--dark);
+
     margin-bottom: 14px;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
+
+
+/* Note Author */
 
 .wall-page .viewer-author {
     font-size: 13px;
     font-weight: 600;
+
     color: var(--blue);
+
+    overflow-wrap: anywhere;
 }
+
+
+/* =========================
+   12. PIN NOTE FORM
+   ========================= */
 
 .wall-page .pin-form {
     display: flex;
     flex-direction: column;
+
     gap: 10px;
 }
+
+
+/* Form Labels */
 
 .wall-page .pin-form label {
     font-size: 12px;
     font-weight: 700;
+
     letter-spacing: 0.5px;
+
     color: var(--dark);
+
+    margin-top: 5px;
 }
+
+
+/* Form Input Fields */
 
 .wall-page .pin-form input,
 .wall-page .pin-form select,
 .wall-page .pin-form textarea {
     width: 100%;
+
     padding: 10px 12px;
+
     border: 1px solid var(--border);
     border-radius: 8px;
+
     background-color: #FFFFFF;
     color: var(--dark);
+
     font-family: "DM Sans", Arial, sans-serif;
     font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
+
+
+/* Input Focus State */
+
+.wall-page .pin-form input:focus,
+.wall-page .pin-form select:focus,
+.wall-page .pin-form textarea:focus {
+    border-color: var(--blue);
+
+    box-shadow:
+        0 0 0 3px rgba(69, 110, 173, 0.12);
+}
+
+
+/* Note Message Textarea */
+
+.wall-page .pin-form textarea {
+    min-height: 75px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* Placeholder Text */
+
+.wall-page .pin-form input::placeholder,
+.wall-page .pin-form textarea::placeholder {
+    color: #777777;
+
+    opacity: 1;
+}
+
+
+/* =========================
+   13. PIN NOTE BUTTON
+   ========================= */
 
 .wall-page .pin-submit-btn {
+    width: 100%;
+
     margin-top: 6px;
+
     background-color: var(--blue);
     color: var(--light-cream);
+
     border: none;
     border-radius: 50px;
+
     padding: 12px 22px;
+
     font-family: Georgia, serif;
+
     font-size: 12px;
     font-weight: 700;
+
     letter-spacing: 1px;
+
     text-transform: uppercase;
+
     cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        opacity 0.25s ease;
 }
 
-.wall-page .pin-submit-btn:hover {
+
+/* Pin Note Hover State */
+
+.wall-page .pin-submit-btn:hover:not(:disabled) {
     background-color: var(--heading-red);
+
     transform: translateY(-2px);
 }
 
+
+/* Pin Note Click State */
+
+.wall-page .pin-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+/* Disabled Button State */
+
+/*
+    Activated when:
+    - User has not logged in
+    - Firebase authentication is loading
+    - Note is currently being saved
+*/
+
+.wall-page .pin-submit-btn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    background-color: var(--blue);
+}
+
+
 /* =========================
-   4. BOTTOM ENCOURAGEMENT BANNER
+   14. ENCOURAGEMENT BANNER
    ========================= */
 
 .wall-page .wall-encouragement {
+    width: calc(100% - 56px);
+
     max-width: 900px;
+
     margin: 0 auto 64px;
+
     padding: 32px 28px;
+
     text-align: center;
+
     background-color: var(--light-cream);
+
     border: 1px solid var(--border);
     border-radius: 14px;
 }
 
+
+/* Banner Small Heading */
+
 .wall-page .encouragement-kicker {
     font-size: 10px;
     font-weight: 700;
+
     letter-spacing: 2px;
+
     color: var(--blue);
+
     margin-bottom: 8px;
 }
 
+
+/* Banner Main Heading */
+
 .wall-page .wall-encouragement h2 {
     font-family: "Playfair Display", Georgia, serif;
+
     font-size: clamp(26px, 3.6vw, 36px);
     font-weight: 700;
+
     color: var(--heading-red);
+
     margin-bottom: 12px;
 }
 
+
+/* Banner Description */
+
 .wall-page .wall-encouragement p:last-child {
     max-width: 660px;
+
     margin: 0 auto;
+
     font-family: Georgia, serif;
+
     font-size: 14px;
     line-height: 1.8;
+
     color: var(--dark);
 }
 
+
 /* =========================
-   5. FOOTER & RESPONSIVE
+   15. FOOTER
    ========================= */
 
 .wall-page .simple-footer {
     background-color: var(--cream);
     color: var(--dark);
+
     text-align: center;
+
     padding: 22px 15px;
+
     font-size: 11px;
+
     border-top: 1px solid var(--border);
+
     letter-spacing: 1px;
 }
 
+
+/* =========================
+   16. RESPONSIVE DESIGN
+   ========================= */
+
+
+/* Smaller Desktop Screens */
+
 @media screen and (max-width: 1100px) {
+
     .wall-page .main-navbar {
         padding: 20px;
+
         gap: 15px;
     }
 
@@ -457,48 +942,115 @@ body.wall-page {
     .wall-page .nav-right {
         gap: 12px;
     }
+
 }
 
+
+/* Tablet Screens */
+
 @media screen and (max-width: 900px) {
+
     .wall-page .wall-board-layout {
         grid-template-columns: 1fr;
     }
+
+    .wall-page .corkboard-frame {
+        min-height: 720px;
+    }
+
 }
 
+
+/* Smaller Tablets */
+
 @media screen and (max-width: 800px) {
+
     .wall-page .main-navbar {
         grid-template-columns: 1fr 1fr;
+
         gap: 18px;
+
         padding: 20px 15px;
     }
 
     .wall-page .main-navbar .logo {
         grid-column: 1 / -1;
         grid-row: 1;
+
         text-align: center;
+
         font-size: 32px;
     }
 
     .wall-page .nav-left {
         grid-column: 1;
         grid-row: 2;
+
         flex-wrap: wrap;
     }
 
     .wall-page .nav-right {
         grid-column: 2;
         grid-row: 2;
+
         flex-wrap: wrap;
     }
+
 }
+
+
+/* Mobile Screens */
 
 @media screen and (max-width: 600px) {
+
+    .wall-page .wall-header {
+        padding: 30px 18px 20px;
+    }
+
+    .wall-page .wall-board-layout {
+        padding: 16px 18px 30px;
+
+        gap: 24px;
+    }
+
     .wall-page .notes-grid {
         grid-template-columns: 1fr;
+
+        gap: 20px;
     }
+
+    .wall-page .corkboard-frame {
+        min-height: 600px;
+    }
+
+    .wall-page .corkboard-surface {
+        padding: 18px;
+    }
+
+    .wall-page .postit-note {
+        min-height: 180px;
+    }
+
+    .wall-page .viewer-card,
+    .wall-page .pin-form-card {
+        padding: 20px;
+    }
+
+    .wall-page .wall-encouragement {
+        width: calc(100% - 36px);
+
+        margin-bottom: 40px;
+
+        padding: 24px 18px;
+    }
+
 }
 
+
+/* Smaller Mobile Screens */
+
 @media screen and (max-width: 550px) {
+
     .wall-page .main-navbar .logo {
         font-size: 27px;
     }
@@ -516,4 +1068,19 @@ body.wall-page {
     .wall-page .simple-footer {
         font-size: 10px;
     }
+
+}
+
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wall-page *,
+    .wall-page *::before,
+    .wall-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
 }

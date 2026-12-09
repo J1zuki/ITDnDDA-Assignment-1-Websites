@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
 
     <title>Community Wall — starryCJ · CampusWall AR</title>
 
@@ -14,6 +17,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,700&display=swap"
         rel="stylesheet"
@@ -22,41 +26,62 @@
 
 <body class="wall-page">
     <div class="website-container">
-        <!-- =========================
-             1. NAVIGATION BAR
-             ========================= -->
         <header class="main-navbar">
             <nav class="nav-left" aria-label="Campus navigation">
                 <a href="about.html">About Us</a>
+
                 <a href="locations.html">Locations</a>
             </nav>
 
-            <a href="home.html" class="logo" aria-label="CampusWall AR Home">
+            <a href="home.html"
+                class="logo"
+                aria-label="CampusWall AR Home">
+
                 CampusWall<span> AR.</span>
             </a>
 
             <nav class="nav-right" aria-label="Community navigation">
-                <a href="wall.html" class="active" aria-current="page">Community Wall</a>
+                <a href="wall.html"
+                    class="active"
+                    aria-current="page">
+
+                    Community Wall
+
+                </a>
                 <a href="profile.html">Profile</a>
             </nav>
         </header>
 
+
         <main>
-            <!-- Page Header -->
             <section class="wall-header">
-                <p class="wall-eyebrow">STARRYCJ · STUDENT CORKBOARD</p>
+                <p class="wall-eyebrow">
+                    STARRYCJ · STUDENT CORKBOARD
+                </p>
+
                 <h1>COMMUNITY WALL</h1>
+
                 <p class="wall-subtitle">
-                    Scroll through notes pinned by students across campus, click any note to view it up close, or pin a new note of your own.
+                    Scroll through notes pinned by students across campus,
+                    click any note to view it up close, or pin a new note
+                    of your own.
                 </p>
             </section>
 
-            <!-- Corkboard + Note Viewer -->
-            <section class="wall-board-layout" aria-label="Student notes corkboard and viewer">
-                <!-- Wooden-Framed Corkboard (scrollable notes) -->
+
+            <!-- =========================
+                 3. CORKBOARD & NOTE VIEWER
+                 ========================= -->
+            <section class="wall-board-layout"
+                aria-label="Student notes corkboard and viewer">
+                <!-- Wooden-Framed Corkboard -->
                 <div class="corkboard-frame">
-                    <div class="corkboard-surface" role="region" aria-label="Scrollable student notes">
+                    <div class="corkboard-surface"
+                        role="region"
+                        aria-label="Scrollable student notes">
+
                         <div class="notes-grid" id="notesGrid">
+                            <!-- SAMPLE NOTE 1 -->
                             <button
                                 type="button"
                                 class="postit-note note-cream is-selected"
@@ -65,12 +90,27 @@
                                 data-author="— Amina, Year 2 ICT"
                                 data-message="Try the 45-minute focus block and 10-minute stretch away from your screen. Reviewing key terms out loud before sleeping helps way more than cramming all night."
                             >
-                                <span class="pin-head pin-red" aria-hidden="true"></span>
-                                <span class="note-tag">STUDY TIP</span>
-                                <p class="note-preview">45-minute focus block + 10-min stretch away from your screen.</p>
-                                <small class="note-meta">Library · Click to view</small>
+                                <span
+                                    class="pin-head pin-red"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    STUDY TIP
+                                </span>
+
+                                <p class="note-preview">
+                                    45-minute focus block + 10-min
+                                    stretch away from your screen.
+                                </p>
+
+                                <small class="note-meta">
+                                    Library · Click to view
+                                </small>
                             </button>
 
+
+                            <!-- SAMPLE NOTE 2 -->
                             <button
                                 type="button"
                                 class="postit-note note-blue"
@@ -79,12 +119,27 @@
                                 data-author="— Ethan, Year 1 Media"
                                 data-message="If you're stuck between lectures or waiting for a group meeting, grab a quiet corner near the atrium and jot down your next three small tasks for the day."
                             >
-                                <span class="pin-head pin-gold" aria-hidden="true"></span>
-                                <span class="note-tag">SCHOOL LIFE</span>
-                                <p class="note-preview">Break big assignments into three tiny steps before your next class.</p>
-                                <small class="note-meta">Atrium · Click to view</small>
+                                <span
+                                    class="pin-head pin-gold"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    SCHOOL LIFE
+                                </span>
+
+                                <p class="note-preview">
+                                    Break big assignments into three tiny
+                                    steps before your next class.
+                                </p>
+
+                                <small class="note-meta">
+                                    Atrium · Click to view
+                                </small>
                             </button>
 
+
+                            <!-- SAMPLE NOTE 3 -->
                             <button
                                 type="button"
                                 class="postit-note note-coral"
@@ -93,12 +148,27 @@
                                 data-author="— Mei Ling, Year 3 Design"
                                 data-message="Color-code your lecture slides only for main ideas and edge cases—if everything is highlighted, nothing stands out during revision week."
                             >
-                                <span class="pin-head pin-blue" aria-hidden="true"></span>
-                                <span class="note-tag">STUDY TIP</span>
-                                <p class="note-preview">Highlight only key ideas and tricky exceptions—not the whole page.</p>
-                                <small class="note-meta">Food Club · Click to view</small>
+                                <span
+                                    class="pin-head pin-blue"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    STUDY TIP
+                                </span>
+
+                                <p class="note-preview">
+                                    Highlight only key ideas and tricky
+                                    exceptions—not the whole page.
+                                </p>
+
+                                <small class="note-meta">
+                                    Food Club · Click to view
+                                </small>
                             </button>
 
+
+                            <!-- SAMPLE NOTE 4 -->
                             <button
                                 type="button"
                                 class="postit-note note-cream"
@@ -107,12 +177,28 @@
                                 data-author="— Rayan, Year 2"
                                 data-message="Even if today's progress felt slow, debugging one error or finishing one summary page still counts. Take water breaks and keep going!"
                             >
-                                <span class="pin-head pin-red" aria-hidden="true"></span>
-                                <span class="note-tag">ENCOURAGEMENT</span>
-                                <p class="note-preview">Slow progress is still real progress—take a sip of water and breathe.</p>
-                                <small class="note-meta">Library · Click to view</small>
+
+                                <span
+                                    class="pin-head pin-red"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    ENCOURAGEMENT
+                                </span>
+
+                                <p class="note-preview">
+                                    Slow progress is still real
+                                    progress—take a sip of water and breathe.
+                                </p>
+
+                                <small class="note-meta">
+                                    Library · Click to view
+                                </small>
                             </button>
 
+
+                            <!-- SAMPLE NOTE 5 -->
                             <button
                                 type="button"
                                 class="postit-note note-blue"
@@ -121,12 +207,27 @@
                                 data-author="— Chloe, Year 1"
                                 data-message="Teach a concept to a friend in plain words without looking at your notes. Any part you stumble on is what to review next."
                             >
-                                <span class="pin-head pin-gold" aria-hidden="true"></span>
-                                <span class="note-tag">STUDY TIP</span>
-                                <p class="note-preview">Explain it simply without notes—where you pause shows what to revise.</p>
-                                <small class="note-meta">Atrium · Click to view</small>
+                                <span
+                                    class="pin-head pin-gold"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    STUDY TIP
+                                </span>
+
+                                <p class="note-preview">
+                                    Explain it simply without notes—where
+                                    you pause shows what to revise.
+                                </p>
+
+                                <small class="note-meta">
+                                    Atrium · Click to view
+                                </small>
                             </button>
 
+
+                            <!-- SAMPLE NOTE 6 -->
                             <button
                                 type="button"
                                 class="postit-note note-coral"
@@ -135,175 +236,210 @@
                                 data-author="— Tariq, Year 2"
                                 data-message="Pack a backup charger or power bank on lab days, and save your work in two places before wrapping up late sessions."
                             >
-                                <span class="pin-head pin-blue" aria-hidden="true"></span>
-                                <span class="note-tag">SCHOOL LIFE</span>
-                                <p class="note-preview">Bring a power bank on lab days and back up your files early.</p>
-                                <small class="note-meta">Food Club · Click to view</small>
+                                <span
+                                    class="pin-head pin-blue"
+                                    aria-hidden="true">
+                                </span>
+
+                                <span class="note-tag">
+                                    SCHOOL LIFE
+                                </span>
+
+                                <p class="note-preview">
+                                    Bring a power bank on lab days
+                                    and back up your files early.
+                                </p>
+
+                                <small class="note-meta">
+                                    Food Club · Click to view
+                                </small>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Selected Note Viewer + Pin New Note Form -->
+
+                <!-- =========================
+                     4. SELECTED NOTE VIEWER
+                     ========================= -->
                 <div class="wall-side-column">
-                    <aside class="note-viewer-panel" aria-live="polite" aria-label="Selected note viewer">
+                    <aside
+                        class="note-viewer-panel"
+                        aria-live="polite"
+                        aria-label="Selected note viewer">
+
                         <div class="viewer-card">
-                            <span class="viewer-badge" id="viewerCategory">STUDY TIP</span>
-                            <h2 id="viewerLocation">Lien Ying Chow Library · Level 3</h2>
-                            <blockquote class="viewer-message" id="viewerMessage">
-                                Try the 45-minute focus block and 10-minute stretch away from your screen. Reviewing key terms out loud before sleeping helps way more than cramming all night.
+                            <span
+                                class="viewer-badge"
+                                id="viewerCategory">
+
+                                STUDY TIP
+                            </span>
+
+                            <h2 id="viewerLocation">
+                                Lien Ying Chow Library · Level 3
+                            </h2>
+
+                            <blockquote
+                                class="viewer-message"
+                                id="viewerMessage">
+
+                                Try the 45-minute focus block and
+                                10-minute stretch away from your screen.
+                                Reviewing key terms out loud before sleeping
+                                helps way more than cramming all night.
                             </blockquote>
-                            <p class="viewer-author" id="viewerAuthor">— Amina, Year 2 ICT</p>
+
+                            <p
+                                class="viewer-author"
+                                id="viewerAuthor">
+
+                                — Amina, Year 2 ICT
+                            </p>
                         </div>
                     </aside>
 
-                    <section class="pin-form-card" aria-labelledby="pinFormHeading">
-                        <h2 id="pinFormHeading">PIN A NOTE TO THE BOARD</h2>
+
+                    <!-- =========================
+                         5. PIN NEW NOTE FORM
+                         ========================= -->
+                    <section
+                        class="pin-form-card"
+                        aria-labelledby="pinFormHeading">
+
+                        <h2 id="pinFormHeading">
+                            PIN A NOTE TO THE BOARD
+                        </h2>
+
                         <form id="pinNoteForm" class="pin-form">
-                            <label for="noteCategory">Category</label>
+                            <!-- Note Category -->
+                            <label for="noteCategory">
+                                Category
+                            </label>
+
                             <select id="noteCategory" name="category">
-                                <option value="STUDY TIP">STUDY TIP</option>
-                                <option value="SCHOOL LIFE">SCHOOL LIFE</option>
-                                <option value="ENCOURAGEMENT">ENCOURAGEMENT</option>
+                                <option value="STUDY TIP">
+                                    STUDY TIP
+                                </option>
+
+                                <option value="SCHOOL LIFE">
+                                    SCHOOL LIFE
+                                </option>
+
+                                <option value="ENCOURAGEMENT">
+                                    ENCOURAGEMENT
+                                </option>
                             </select>
 
-                            <label for="noteLocation">Campus Spot</label>
+
+                            <!-- Campus Location -->
+                            <label for="noteLocation">
+                                Campus Spot
+                            </label>
+
                             <input
                                 type="text"
                                 id="noteLocation"
                                 name="location"
                                 placeholder="e.g., Library, Atrium, Food Club"
+                                maxlength="100"
                                 required
                             />
 
-                            <label for="noteAuthor">Your Name / Tag</label>
+
+                            <!-- Student Name -->
+                            <label for="noteAuthor">
+                                Your Name / Tag
+                            </label>
+
                             <input
                                 type="text"
                                 id="noteAuthor"
                                 name="author"
                                 placeholder="e.g., Student Explorer"
+                                maxlength="98"
                             />
 
-                            <label for="noteColor">Note Colour</label>
+
+                            <!-- Sticky Note Colour -->
+                            <label for="noteColor">
+                                Note Colour
+                            </label>
+
                             <select id="noteColor" name="color">
-                                <option value="note-cream">Warm Cream</option>
-                                <option value="note-blue">Soft Blue</option>
-                                <option value="note-coral">Soft Coral</option>
+                                <option value="note-cream">
+                                    Warm Cream
+                                </option>
+
+                                <option value="note-blue">
+                                    Soft Blue
+                                </option>
+
+                                <option value="note-coral">
+                                    Soft Coral
+                                </option>
                             </select>
 
-                            <label for="noteMessage">Your Note</label>
+
+                            <!-- Note Message -->
+                            <label for="noteMessage">
+                                Your Note
+                            </label>
+
                             <textarea
                                 id="noteMessage"
                                 name="message"
                                 rows="3"
+                                maxlength="1000"
                                 placeholder="Share a helpful study tip or encouraging note..."
                                 required
                             ></textarea>
 
-                            <button type="submit" class="pin-submit-btn">Pin Note</button>
+
+                            <!-- Submit Note to Firebase -->
+                            <button
+                                type="submit"
+                                class="pin-submit-btn"
+                                disabled>
+
+                                Pin Note
+                            </button>
                         </form>
                     </section>
                 </div>
             </section>
 
-            <!-- Bottom Encouragement Banner -->
-            <section class="wall-encouragement" aria-label="Community sharing reminder">
-                <p class="encouragement-kicker">KEEPING OUR WALL WARM &amp; SAFE</p>
-                <h2>Sharing for Everyone Is a Good Thing</h2>
+
+            <!-- =========================
+                 6. ENCOURAGEMENT BANNER
+                 ========================= -->
+            <section
+                class="wall-encouragement"
+                aria-label="Community sharing reminder">
+
+                <p class="encouragement-kicker">
+                    KEEPING OUR WALL WARM &amp; SAFE
+                </p>
+
+                <h2>
+                    Sharing for Everyone Is a Good Thing
+                </h2>
+
                 <p>
-                    Thank you for sharing helpful tips and kind words with everyone on campus—a small note can brighten someone's whole day. Please keep our wall uplifting: notes are not meant for negativity, and personal or sensitive details should stay private.
+                    Thank you for sharing helpful tips and kind words
+                    with everyone on campus—a small note can brighten
+                    someone's whole day. Please keep our wall uplifting:
+                    notes are not meant for negativity, and personal or
+                    sensitive details should stay private.
                 </p>
             </section>
         </main>
 
-        <!-- =========================
-             SIMPLE FOOTER
-             ========================= -->
         <footer class="simple-footer">
             © 2026 · CampusWall AR · Leave your mark.
         </footer>
     </div>
 
-    <script>
-        (function () {
-            const notesGrid = document.getElementById("notesGrid");
-            const categoryEl = document.getElementById("viewerCategory");
-            const locationEl = document.getElementById("viewerLocation");
-            const messageEl = document.getElementById("viewerMessage");
-            const authorEl = document.getElementById("viewerAuthor");
-            const pinForm = document.getElementById("pinNoteForm");
-
-            const pinColors = ["pin-red", "pin-gold", "pin-blue"];
-            let pinIndex = 0;
-
-            function selectNote(note) {
-                notesGrid.querySelectorAll(".postit-note").forEach((item) => {
-                    item.classList.remove("is-selected");
-                });
-                note.classList.add("is-selected");
-
-                categoryEl.textContent = note.dataset.category || "NOTE";
-                locationEl.textContent = note.dataset.location || "CampusWall AR";
-                messageEl.textContent = note.dataset.message || "";
-                authorEl.textContent = note.dataset.author || "";
-            }
-
-            notesGrid.addEventListener("click", (event) => {
-                const note = event.target.closest(".postit-note");
-                if (note) {
-                    selectNote(note);
-                }
-            });
-
-            pinForm.addEventListener("submit", (event) => {
-                event.preventDefault();
-
-                const category = document.getElementById("noteCategory").value.trim() || "STUDY TIP";
-                const location = document.getElementById("noteLocation").value.trim() || "Campus";
-                const rawAuthor = document.getElementById("noteAuthor").value.trim() || "Campus Student";
-                const author = rawAuthor.startsWith("—") ? rawAuthor : `— ${rawAuthor}`;
-                const colorClass = document.getElementById("noteColor").value;
-                const message = document.getElementById("noteMessage").value.trim();
-
-                if (!message) return;
-
-                const previewText = message.length > 78 ? `${message.slice(0, 75)}...` : message;
-                const pinClass = pinColors[pinIndex % pinColors.length];
-                pinIndex += 1;
-
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = `postit-note ${colorClass}`;
-                button.dataset.category = category;
-                button.dataset.location = location;
-                button.dataset.author = author;
-                button.dataset.message = message;
-
-                const pinSpan = document.createElement("span");
-                pinSpan.className = `pin-head ${pinClass}`;
-                pinSpan.setAttribute("aria-hidden", "true");
-
-                const tagSpan = document.createElement("span");
-                tagSpan.className = "note-tag";
-                tagSpan.textContent = category;
-
-                const previewP = document.createElement("p");
-                previewP.className = "note-preview";
-                previewP.textContent = previewText;
-
-                const metaSmall = document.createElement("small");
-                metaSmall.className = "note-meta";
-                metaSmall.textContent = `${location} · Click to view`;
-
-                button.append(pinSpan, tagSpan, previewP, metaSmall);
-                notesGrid.prepend(button);
-                selectNote(button);
-
-                pinForm.reset();
-                document.querySelector(".corkboard-surface").scrollTop = 0;
-            });
-        })();
-    </script>
+    <script type="module" src="../js/wall.js"></script>
 </body>
-
 </html>
