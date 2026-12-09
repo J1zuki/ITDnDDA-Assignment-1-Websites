@@ -1,13 +1,4 @@
-
-/* ==================================================
-   CAMPUSWALL AR - WEBSITE STYLESHEET
-   ================================================== */
-
-
-/* =========================
-   01. COLOUR PALETTE
-   ========================= */
-
+/* 01. Colour Palette */
 :root {
     --coral: #EF503E;
     --cream: #FCEECC;
@@ -16,17 +7,12 @@
     --light-cream: #FFF7E6;
     --muted: #756A5E;
     --border: #C7B89E;
-
     --dark-blue: #365A92;
     --error: #B53525;
     --success: #276749;
 }
 
-
-/* =========================
-   02. RESET DEFAULT STYLING
-   ========================= */
-
+/* 02. General Styling */
 * {
     margin: 0;
     padding: 0;
@@ -43,51 +29,49 @@ html {
 
 body {
     font-family: "DM Sans", Arial, sans-serif;
-
     background-color: var(--coral);
     color: var(--dark);
-
     min-height: 100vh;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 40px;
 }
 
 .website-container {
     width: 100%;
     max-width: 1200px;
-
     background-color: var(--cream);
-
     box-shadow: 0 20px 60px rgba(57, 51, 45, 0.12);
 }
 
-
-/* =========================
-   03. LOGIN NAVIGATION BAR
-   ========================= */
-
-/* Used by the login and sign-up page */
+/* 03. Navigation Bars */
+.navbar,
+.main-navbar {
+    align-items: center;
+    background-color: var(--cream);
+}
 
 .navbar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-
-    background-color: var(--cream);
-
     padding: 24px 40px;
 }
 
+.main-navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 30px;
+    padding: 25px 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Website Logo */
 .logo {
     font-family: "Playfair Display", Georgia, serif;
     font-size: 30px;
     font-weight: 700;
     font-style: italic;
-
     color: var(--coral);
     text-decoration: none;
 }
@@ -96,109 +80,71 @@ body {
     color: var(--blue);
 }
 
+.main-navbar .logo {
+    font-size: 32px;
+    text-align: center;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+}
+
+.main-navbar .logo:hover {
+    transform: scale(1.04);
+}
+
 .nav-text {
     font-size: 11px;
     letter-spacing: 2px;
     font-weight: 600;
 }
 
-
-/* =========================
-   04. MAIN WEBSITE NAVIGATION
-   ========================= */
-
-/* Used by the home, about, locations,
-   community wall and profile pages */
-
-.main-navbar {
-    display: grid;
-
-    /* Left menu, centre logo, right menu */
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-
-    align-items: center;
-
-    gap: 30px;
-
-    background-color: var(--cream);
-
-    padding: 25px 40px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-
-/* Left and right navigation sections */
-
+/* Navigation Links */
 .nav-left,
 .nav-right {
     display: flex;
-
     justify-content: center;
     align-items: center;
-
     gap: clamp(16px, 2.5vw, 35px);
 }
-
-
-/* Navigation links */
 
 .nav-left a,
 .nav-right a {
     position: relative;
-
     color: var(--dark);
     text-decoration: none;
-
     font-size: 12px;
     font-weight: 600;
-
     letter-spacing: 1.5px;
     text-transform: uppercase;
-
     white-space: nowrap;
-
     transition: color 0.3s ease;
 }
 
-
-/* Change text colour when hovering */
-
+/* Hover and Active Navigation */
 .nav-left a:hover,
-.nav-right a:hover {
+.nav-right a:hover,
+.nav-left a.active,
+.nav-right a.active {
     color: var(--coral);
 }
-
-
-/* Animated underline */
 
 .nav-left a::after,
 .nav-right a::after {
     content: "";
-
     position: absolute;
-
     left: 0;
     bottom: -6px;
-
     width: 0;
     height: 2px;
-
     background-color: var(--coral);
-
     transition: width 0.3s ease;
 }
 
-
-/* Display underline on hover */
-
 .nav-left a:hover::after,
-.nav-right a:hover::after {
+.nav-right a:hover::after,
+.nav-left a.active::after,
+.nav-right a.active::after {
     width: 100%;
 }
-
-
-/* Keyboard navigation focus */
 
 .nav-left a:focus-visible,
 .nav-right a:focus-visible,
@@ -207,200 +153,104 @@ body {
     outline-offset: 6px;
 }
 
-
-/* Centre website logo */
-
-.main-navbar .logo {
-    font-family: "Playfair Display", Georgia, serif;
-
-    font-size: 32px;
-    font-weight: 700;
-    font-style: italic;
-
-    color: var(--coral);
-
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-
-    transition: transform 0.3s ease;
-}
-
-.main-navbar .logo span {
-    color: var(--blue);
-}
-
-
-/* Enlarge the logo slightly on hover */
-
-.main-navbar .logo:hover {
-    transform: scale(1.04);
-}
-
-
-/* Highlight the currently active page */
-
-.nav-left a.active,
-.nav-right a.active {
-    color: var(--coral);
-}
-
-.nav-left a.active::after,
-.nav-right a.active::after {
-    width: 100%;
-}
-
-
-/* =========================
-   05. AUTHENTICATION LAYOUT
-   ========================= */
-
+/* 04. Authentication Layout */
 .auth-container {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     min-height: 650px;
 }
 
-
-/* =========================
-   06. LEFT BRANDING SECTION
-   ========================= */
-
-.brand-section {
-    background-color: var(--blue);
-    color: var(--cream);
-
+/* Shared Authentication Sections */
+.brand-section,
+.auth-section {
     padding: 60px;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
 
+/* Left Branding Section */
+.brand-section {
+    background-color: var(--blue);
+    color: var(--cream);
     overflow: hidden;
 }
 
 .eyebrow {
     font-size: 11px;
     font-weight: 700;
-
     letter-spacing: 3px;
-
     margin-bottom: 20px;
 }
 
 .brand-section h1 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(38px, 5vw, 65px);
     font-weight: 500;
-
     line-height: 1.12;
-
     margin-bottom: 24px;
 }
 
 .brand-description {
     font-size: 15px;
     line-height: 1.8;
-
     max-width: 380px;
 }
 
+.brand-footer {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 
-/* =========================
-   07. DECORATIVE STICKY NOTES
-   ========================= */
-
+/* 05. Decorative Sticky Notes */
 .note-container {
     position: relative;
-
     height: 220px;
-
     margin-top: 35px;
 }
 
 .sticky-note {
     position: absolute;
-
     width: 155px;
     min-height: 155px;
-
     padding: 20px;
-
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 18px;
     line-height: 1.4;
-
     box-shadow: 5px 8px 0 rgba(0, 0, 0, 0.12);
-
     transition: transform 0.3s ease;
 }
 
 .sticky-note span {
     display: block;
-
     font-size: 28px;
-
     margin-bottom: 10px;
 }
-
-
-/* Cream sticky note */
 
 .note-one {
     background-color: var(--cream);
     color: var(--blue);
-
     transform: rotate(-10deg);
-
     left: 10px;
     top: 15px;
 }
 
-
-/* Coral sticky note */
-
 .note-two {
     background-color: var(--coral);
     color: var(--dark);
-
     transform: rotate(10deg);
-
     left: 145px;
     top: 45px;
 }
 
-
-/* Sticky note hover animation */
-
 .sticky-note:hover {
     transform: rotate(0deg) translateY(-8px);
-
     z-index: 2;
 }
 
-.brand-footer {
-    font-size: 10px;
-
-    letter-spacing: 2px;
-}
-
-
-/* =========================
-   08. RIGHT LOGIN SECTION
-   ========================= */
-
+/* 06. Login and Sign-Up Section */
 .auth-section {
     background-color: var(--cream);
-
-    padding: 60px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 }
 
 .auth-section .eyebrow {
@@ -409,168 +259,100 @@ body {
 
 .auth-section h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 42px;
     font-weight: 500;
-
     color: var(--coral);
-
     margin-bottom: 12px;
 }
 
 .subtitle {
     font-size: 14px;
-
     color: var(--muted);
-
     line-height: 1.6;
-
     margin-bottom: 30px;
 }
 
-
-/* =========================
-   09. INPUT FIELDS
-   ========================= */
-
+/* 07. Input Fields */
 label {
     display: block;
-
     font-size: 13px;
     font-weight: 600;
-
     margin-top: 18px;
     margin-bottom: 8px;
 }
 
 input {
     width: 100%;
-
     padding: 15px 16px;
-
     border: 1px solid var(--border);
     border-radius: 6px;
-
     background-color: var(--light-cream);
     color: var(--dark);
-
     font-family: inherit;
     font-size: 14px;
-
     outline: none;
-
     transition: 0.2s ease;
 }
-
-
-/* Highlight the selected input field */
 
 input:focus {
     border-color: var(--blue);
-
     box-shadow: 0 0 0 3px rgba(69, 110, 173, 0.15);
 }
 
-
-/* =========================
-   10. BUTTONS
-   ========================= */
-
+/* 08. Buttons */
 button {
     font-family: inherit;
-
     cursor: pointer;
 }
 
-
-/* Main blue button */
-
 .main-button {
     width: 100%;
-
     padding: 15px;
-
     border: none;
     border-radius: 50px;
-
     background-color: var(--blue);
     color: var(--cream);
-
     font-size: 15px;
     font-weight: 700;
-
     margin-top: 15px;
-
     transition: 0.2s ease;
 }
 
-
-/* Main button hover animation */
-
 .main-button:hover {
     background-color: var(--dark-blue);
-
     transform: translateY(-2px);
 }
 
-
-/* Disabled button */
-
 .main-button:disabled {
     opacity: 0.6;
-
     cursor: wait;
-
     transform: none;
 }
-
-
-/* Keyboard focus */
 
 button:focus-visible {
     outline: 2px solid var(--dark-blue);
     outline-offset: 4px;
 }
 
-
-/* Forgot password button */
+/* Text Buttons */
+.forgot-password,
+.text-button {
+    background: none;
+    border: none;
+}
 
 .forgot-password {
     display: block;
-
     margin-left: auto;
     margin-top: 12px;
-
-    background: none;
-
-    border: none;
-
     font-size: 12px;
-
     color: var(--blue);
-}
-
-
-/* Switch between login and sign-up */
-
-.switch-text {
-    text-align: center;
-
-    font-size: 13px;
-
-    margin-top: 24px;
 }
 
 .text-button {
     color: var(--error);
-
-    background: none;
-
-    border: none;
-
     font-size: inherit;
     font-weight: 700;
-
     margin-left: 4px;
 }
 
@@ -579,19 +361,17 @@ button:focus-visible {
     text-decoration: underline;
 }
 
+.switch-text {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 24px;
+}
 
-/* =========================
-   11. ERROR AND SUCCESS
-   MESSAGES
-   ========================= */
-
+/* 09. Firebase Messages */
 .message {
     font-size: 13px;
-
     line-height: 1.5;
-
     margin-top: 12px;
-
     color: var(--error);
 }
 
@@ -601,25 +381,16 @@ button:focus-visible {
 
 #loadingMessage {
     color: var(--cream);
-
     font-size: 14px;
     font-weight: 600;
-
     text-align: center;
-
     letter-spacing: 1px;
 }
 
-
-/* =========================
-   12. HOME PAGE
-   ========================= */
-
+/* 10. Home Page */
 .home-content {
     min-height: 500px;
-
     padding: 70px 40px;
-
     text-align: center;
 }
 
@@ -629,11 +400,8 @@ button:focus-visible {
 
 .home-content h1 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 45px;
-
     color: var(--coral);
-
     margin-bottom: 20px;
 }
 
@@ -643,52 +411,32 @@ button:focus-visible {
 
 #userEmail {
     color: var(--muted);
-
     font-size: 15px;
-
     overflow-wrap: anywhere;
 }
 
 .home-content .main-button {
     max-width: 240px;
-
     margin-top: 30px;
 }
 
-
-/* =========================
-   13. FOOTER
-   ========================= */
-
+/* 11. Footer */
 footer {
     padding: 20px;
-
     text-align: center;
-
     font-size: 11px;
-
     letter-spacing: 1px;
-
     background-color: var(--cream);
-
     border-top: 1px solid var(--border);
 }
 
-
-/* ==================================================
-   14. RESPONSIVE DESIGN
-   ================================================== */
-
-
-/* =========================
-   SMALL DESKTOP / TABLET
-   ========================= */
-
+/* ========================================
+   12. RESPONSIVE DESIGN
+   ======================================== */
 @media screen and (max-width: 1100px) {
 
     .main-navbar {
         padding: 25px 20px;
-
         gap: 15px;
     }
 
@@ -700,7 +448,6 @@ footer {
     .nav-left a,
     .nav-right a {
         font-size: 10px;
-
         letter-spacing: 1px;
     }
 
@@ -714,18 +461,12 @@ footer {
     }
 }
 
-
-/* =========================
-   TABLET / MOBILE
-   ========================= */
-
+/* Tablets and Mobile Devices */
 @media screen and (max-width: 800px) {
 
     body {
         padding: 18px;
     }
-
-    /* Login and sign-up layout */
 
     .auth-container {
         grid-template-columns: 1fr;
@@ -743,10 +484,7 @@ footer {
         display: none;
     }
 
-    .brand-section {
-        padding: 35px;
-    }
-
+    .brand-section,
     .auth-section {
         padding: 35px;
     }
@@ -755,49 +493,37 @@ footer {
         font-size: 35px;
     }
 
-
-    /* Main website navigation */
-
+    /* Mobile Navigation */
     .main-navbar {
         grid-template-columns: 1fr 1fr;
-
         gap: 20px;
-
         padding: 20px 15px;
     }
-
-    /* Move logo above navigation links */
 
     .main-navbar .logo {
         grid-column: 1 / -1;
         grid-row: 1;
-
         font-size: 30px;
     }
 
     .nav-left {
         grid-column: 1;
-        grid-row: 2;
     }
 
     .nav-right {
         grid-column: 2;
-        grid-row: 2;
     }
 
     .nav-left,
     .nav-right {
+        grid-row: 2;
         flex-wrap: wrap;
-
         gap: 15px;
     }
 
-
-    /* Home page */
-
+    /* Mobile Home Page */
     .home-content {
         min-height: 450px;
-
         padding: 50px 25px;
     }
 
@@ -806,13 +532,8 @@ footer {
     }
 }
 
-
-/* =========================
-   SMALL MOBILE DEVICES
-   ========================= */
-
+/* Smaller Mobile Devices */
 @media screen and (max-width: 400px) {
-
     body {
         padding: 10px;
     }
@@ -825,9 +546,7 @@ footer {
     .sticky-note {
         width: 120px;
         min-height: 130px;
-
         padding: 15px;
-
         font-size: 15px;
     }
 
@@ -839,12 +558,8 @@ footer {
         height: 190px;
     }
 
-
-    /* Mobile navigation */
-
     .main-navbar {
         padding: 18px 10px;
-
         gap: 15px;
     }
 
@@ -859,13 +574,8 @@ footer {
 
     .nav-left a,
     .nav-right a {
-        font-size: 10px;
-
         letter-spacing: 0.5px;
     }
-
-
-    /* Mobile home page */
 
     .home-content {
         padding: 40px 20px;
@@ -880,11 +590,7 @@ footer {
     }
 }
 
-
-/* =========================
-   REDUCED MOTION ACCESSIBILITY
-   ========================= */
-
+/* 13. Accessibility */
 @media (prefers-reduced-motion: reduce) {
 
     html {

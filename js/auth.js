@@ -1,7 +1,5 @@
-
 // Import Firebase Authentication
 import { auth } from "./firebase.js";
-
 import {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
@@ -13,7 +11,6 @@ import {
 // =========================
 // GET HTML ELEMENTS
 // =========================
-
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
 
@@ -52,11 +49,8 @@ document.getElementById("showLogin")
 // =========================
 // DISPLAY MESSAGES
 // =========================
-
 function showMessage(element, message, success = false) {
-
     element.textContent = message;
-
     element.classList.toggle("success", success);
 }
 
@@ -64,11 +58,8 @@ function showMessage(element, message, success = false) {
 // =========================
 // FIREBASE ERROR HANDLING
 // =========================
-
 function getErrorMessage(error) {
-
     switch (error.code) {
-
         case "auth/invalid-email":
             return "Please enter a valid email address.";
 
@@ -101,7 +92,6 @@ function getErrorMessage(error) {
 // =========================
 // LOGIN FUNCTION
 // =========================
-
 loginForm.addEventListener("submit", async (event) => {
 
     // Prevent the page from refreshing
@@ -123,7 +113,6 @@ loginForm.addEventListener("submit", async (event) => {
     loginButton.textContent = "Logging in...";
 
     try {
-
         // Sign in with Firebase
         const userCredential =
             await signInWithEmailAndPassword(
@@ -138,16 +127,13 @@ loginForm.addEventListener("submit", async (event) => {
         window.location.replace("home.html");
 
     } catch (error) {
-
         console.error(error);
-
         showMessage(
             loginMessage,
             getErrorMessage(error)
         );
 
     } finally {
-
         loginButton.disabled = false;
         loginButton.textContent = "Log in";
     }
@@ -157,9 +143,7 @@ loginForm.addEventListener("submit", async (event) => {
 // =========================
 // SIGN-UP FUNCTION
 // =========================
-
 signupForm.addEventListener("submit", async (event) => {
-
     event.preventDefault();
 
     const name = document
@@ -176,39 +160,32 @@ signupForm.addEventListener("submit", async (event) => {
 
     const signupButton = signupForm
         .querySelector('button[type="submit"]');
-
     showMessage(signupMessage, "");
 
     // Validate display name
     if (name.length === 0) {
-
         showMessage(
             signupMessage,
             "Please enter your display name."
         );
-
         return;
     }
 
     // Validate password length
     if (password.length < 8) {
-
         showMessage(
             signupMessage,
             "Password must be at least 8 characters long."
         );
-
         return;
     }
 
     // Check if both passwords match
     if (password !== confirmPassword) {
-
         showMessage(
             signupMessage,
             "Passwords do not match."
         );
-
         return;
     }
 
@@ -218,7 +195,6 @@ signupForm.addEventListener("submit", async (event) => {
     let accountCreated = false;
 
     try {
-
         // Create a new Firebase account
         const userCredential =
             await createUserWithEmailAndPassword(
@@ -241,20 +217,15 @@ signupForm.addEventListener("submit", async (event) => {
 
         // Firebase automatically signs in new users
         window.location.replace("home.html");
-
     } catch (error) {
-
         console.error(error);
 
         if (accountCreated) {
-
             showMessage(
                 signupMessage,
                 "Your account was created, but your display name could not be saved. Please log in."
             );
-
         } else {
-
             showMessage(
                 signupMessage,
                 getErrorMessage(error)
@@ -262,7 +233,6 @@ signupForm.addEventListener("submit", async (event) => {
         }
 
     } finally {
-
         signupButton.disabled = false;
         signupButton.textContent = "Create account";
     }
@@ -272,7 +242,6 @@ signupForm.addEventListener("submit", async (event) => {
 // =========================
 // FORGOT PASSWORD FUNCTION
 // =========================
-
 document.getElementById("forgotPassword")
     .addEventListener("click", async () => {
 
@@ -282,17 +251,14 @@ document.getElementById("forgotPassword")
         const email = emailInput.value.trim();
 
         if (email === "" || !emailInput.checkValidity()) {
-
             showMessage(
                 loginMessage,
                 "Please enter a valid email address first."
             );
-
             return;
         }
 
         try {
-
             // Send password reset email
             await sendPasswordResetEmail(auth, email);
 
@@ -301,19 +267,14 @@ document.getElementById("forgotPassword")
                 "If an account exists, a password reset email will be sent.",
                 true
             );
-
         } catch (error) {
-
             if (error.code === "auth/user-not-found") {
-
                 showMessage(
                     loginMessage,
                     "If an account exists, a password reset email will be sent.",
                     true
                 );
-
             } else {
-
                 showMessage(
                     loginMessage,
                     getErrorMessage(error)

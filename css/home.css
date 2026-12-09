@@ -1,14 +1,4 @@
-
-/* ==================================================
-   CAMPUSWALL AR
-   FULL-WIDTH RETRO EDITORIAL HOME PAGE
-   ================================================== */
-
-
-/* =========================
-   01. COLOUR PALETTE
-   ========================= */
-
+/* 01. Colour Palette */
 .home-page {
     --coral: #EF503E;
     --cream: #FCEECC;
@@ -19,959 +9,538 @@
     --heading-red: #B53525;
 }
 
-
-/* =========================
-   02. WEBSITE LAYOUT
-   ========================= */
-
+/* 02. Website Layout */
 body.home-page {
     display: block;
-
     margin: 0;
     padding: 0;
-
     min-height: 100vh;
-
     background-color: var(--cream);
     color: var(--dark);
-
     font-family: "DM Sans", Arial, sans-serif;
 }
 
-
-/* Full-width website container */
-
 .home-page .website-container {
     width: 100%;
-
     max-width: none;
-
     margin: 0;
-
     background-color: var(--cream);
-
     box-shadow: none;
-
     overflow: hidden;
 }
 
-
-/* General image styling */
-
 .home-page img {
     display: block;
-
     max-width: 100%;
 }
 
-
-/* =========================
-   03. NAVIGATION BAR
-   ========================= */
-
+/* 03. Navigation Bar */
 .home-page .main-navbar {
     display: grid;
-
-    /* Left menu, centre logo, right menu */
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        auto
-        minmax(0, 1fr);
-
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-
     gap: 25px;
-
     padding: 28px 45px;
-
     background-color: var(--cream);
-
     border-bottom: none;
 }
-
-
-/* Left and right navigation sections */
 
 .home-page .nav-left,
 .home-page .nav-right {
     display: flex;
-
     align-items: center;
-
     justify-content: space-evenly;
-
     gap: 20px;
 }
-
-
-/* Navigation links */
 
 .home-page .nav-left a,
 .home-page .nav-right a {
     position: relative;
-
     font-family: Georgia, serif;
-
     font-size: 12px;
-
     font-weight: 400;
-
     letter-spacing: 0.5px;
-
     text-transform: uppercase;
-
     color: var(--dark);
-
     text-decoration: none;
-
     white-space: nowrap;
-
     transition: color 0.3s ease;
 }
 
-
-/* Navigation hover colour */
-
+/* Navigation Hover */
 .home-page .nav-left a:hover,
 .home-page .nav-right a:hover {
     color: var(--heading-red);
 }
 
-
-/* Navigation underline animation */
-
 .home-page .nav-left a::after,
 .home-page .nav-right a::after {
     content: "";
-
     position: absolute;
-
     left: 0;
     bottom: -6px;
-
     width: 0;
     height: 2px;
-
     background-color: var(--coral);
-
     transition: width 0.3s ease;
 }
-
 
 .home-page .nav-left a:hover::after,
 .home-page .nav-right a:hover::after {
     width: 100%;
 }
 
-
 /* Centre Logo */
-
 .home-page .main-navbar .logo {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 35px;
-
     font-weight: 700;
-
     font-style: italic;
-
     text-align: center;
-
     color: var(--coral);
-
     text-decoration: none;
-
     white-space: nowrap;
-
     transition: transform 0.3s ease;
 }
-
-
-/* Blue AR text */
 
 .home-page .logo span {
     color: var(--blue);
 }
 
-
-/* Logo hover animation */
-
 .home-page .main-navbar .logo:hover {
     transform: scale(1.04);
 }
 
-
-/* =========================
-   04. GENERAL TYPOGRAPHY
-   ========================= */
-
+/* 04. General Typography */
 .section-label {
     font-size: 10px;
-
     font-weight: 600;
-
     letter-spacing: 2px;
-
     margin-bottom: 15px;
-
     color: var(--dark);
 }
-
 
 .home-page main h2 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(32px, 4vw, 46px);
-
     font-weight: 400;
-
     line-height: 1.2;
 }
 
-
 .section-description {
     max-width: 550px;
-
     margin: 18px auto 35px;
-
     font-size: 14px;
-
     line-height: 1.8;
 }
 
-
-/* Decorative sun symbol */
-
 .sun-symbol {
     font-size: 75px;
-
     line-height: 1;
-
     color: var(--coral);
-
     margin-bottom: 20px;
 }
 
-
-/* =========================
-   05. RETRO BUTTONS
-   ========================= */
-
+/* 05. Retro Buttons */
 .retro-button {
     display: inline-block;
-
     background-color: var(--blue);
-
     color: var(--dark);
-
     padding: 13px 28px;
-
     border: none;
-
     border-radius: 50px;
-
     font-family: Georgia, serif;
-
     font-size: 12px;
-
     font-weight: 600;
-
     text-transform: uppercase;
-
     text-decoration: none;
-
     letter-spacing: 0.5px;
-
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
-
-/* Button hover animation */
-
 .retro-button:hover {
     background-color: #638CC6;
-
     color: var(--dark);
-
     transform: translateY(-3px);
 }
 
-
-/* =========================
-   06. WELCOME SECTION
-   ========================= */
-
-/* Reduced height after removing buttons */
-
+/* 06. Welcome Section */
 .welcome-section {
     background-color: var(--cream);
-
     padding: 45px 25px;
-
     color: var(--dark);
-
     text-align: center;
 }
-
 
 .welcome-section .section-label {
     margin-bottom: 18px;
 }
 
-
 .welcome-section h2 {
     margin-bottom: 15px;
-
     overflow-wrap: anywhere;
 }
-
-
-/* Firebase user email */
 
 .welcome-section #userEmail {
     color: var(--dark);
-
     font-size: 13px;
-
     overflow-wrap: anywhere;
-
     margin-bottom: 20px;
 }
 
-
-/* Welcome description */
-
 .welcome-description {
     font-size: 14px;
-
     line-height: 1.8;
-
     margin-bottom: 0;
 }
 
-
-/* =========================
-   07. HERO BANNER
-   ========================= */
-
+/* 07. Hero Banner */
 .hero-banner {
     width: 100%;
-
     height: 620px;
-
     overflow: hidden;
-
     background-color: var(--blue);
 }
 
+/* Shared Image Styling */
+.hero-banner .hero-image,
+.intro-photo img,
+.about-photo img,
+.location-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
 .hero-banner .hero-image {
     display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
     object-position: center;
 }
 
-
-/* =========================
-   08. INTRODUCTION SECTION
-   ========================= */
-
+/* 08. Introduction Section */
 .intro-section {
     display: grid;
-
     grid-template-columns: 1fr 1.3fr 1fr;
-
     align-items: center;
-
     gap: 45px;
-
     padding: 100px 65px;
-
     background-color: var(--cream);
 }
 
-
-/* Tilted Photographs */
-
 .intro-photo {
     width: 100%;
-
     aspect-ratio: 3 / 4;
-
     overflow: hidden;
-
     background-color: var(--blue);
-
     transition: transform 0.4s ease;
 }
-
-
-.intro-photo img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-}
-
-
-/* Left Photograph */
 
 .photo-left {
     transform: rotate(-6deg);
 }
 
-
-/* Right Photograph */
-
 .photo-right {
     transform: rotate(6deg);
 }
-
-
-/* Photograph hover animation */
 
 .intro-photo:hover {
     transform: rotate(0deg) scale(1.04);
 }
 
-
-/* Introduction Content */
-
 .intro-content {
     text-align: center;
 }
 
-
 .intro-content .section-label {
     font-size: 9px;
-
     letter-spacing: 1.5px;
 }
 
-
 .intro-content h1 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(30px, 3.5vw, 49px);
-
     font-weight: 400;
-
     line-height: 1.15;
-
     color: var(--heading-red);
-
     margin-bottom: 22px;
 }
-
 
 .intro-description {
     font-family: Georgia, serif;
-
     font-size: 15px;
-
     line-height: 1.7;
-
     color: var(--dark);
-
     margin-bottom: 25px;
 }
 
-
-/* =========================
-   09. ABOUT SECTION
-   ========================= */
-
+/* 09. About Section */
 .about-section {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     background-color: var(--blue);
-
     min-height: 500px;
 }
 
-
-/* Left Branding Section */
-
 .about-content {
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
-
     text-align: center;
-
     padding: 70px 65px;
-
     color: var(--dark);
 }
-
-
-/* CampusWall AR Branding */
 
 .home-page .about-content .brand-logo {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: clamp(35px, 4.5vw, 55px);
-
     font-style: italic;
-
     font-weight: 700;
-
     color: var(--dark);
-
     margin-bottom: 10px;
 }
 
-
 .about-content .brand-tagline {
     font-size: 10px;
-
     letter-spacing: 2px;
-
     margin-bottom: 35px;
 }
 
-
 .about-content p:not(.brand-tagline) {
     font-family: Georgia, serif;
-
     font-size: 16px;
-
     line-height: 1.8;
-
     margin-bottom: 22px;
-
     max-width: 370px;
 }
 
-
-/* About Page Link */
-
 .about-link {
     display: inline-block;
-
     color: var(--dark);
-
     font-size: 13px;
-
     font-weight: 600;
-
     text-decoration: none;
-
     padding-bottom: 5px;
-
     border-bottom: 1px solid var(--dark);
-
     margin-top: 10px;
-
     transition: opacity 0.3s ease;
 }
-
 
 .about-link:hover {
     opacity: 0.7;
 }
 
-
-/* Right Photograph */
-
 .about-photo {
     position: relative;
-
     min-height: 500px;
-
     overflow: hidden;
-
     background-color: var(--cream);
 }
-
 
 .about-photo img {
     position: absolute;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
 }
 
-
-/* =========================
-   10. HOW IT WORKS
-   ========================= */
-
-.experience-section {
+/* 10. Shared Section Styling */
+.experience-section,
+.community-section {
     padding: 90px 60px;
-
     text-align: center;
-
     background-color: var(--cream);
 }
 
-
-.experience-section h2 {
+.experience-section h2,
+.locations-section h2,
+.community-section h2 {
     color: var(--heading-red);
 }
 
-
-/* Three-column layout */
-
-.experience-grid {
+.experience-grid,
+.locations-grid,
+.community-notes {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
-    gap: 50px;
-
-    max-width: 900px;
-
-    margin: 45px auto 0;
 }
 
-
-/* Individual experience item */
+/* 11. How It Works */
+.experience-grid {
+    gap: 50px;
+    max-width: 900px;
+    margin: 45px auto 0;
+}
 
 .experience-item {
     padding: 15px 20px;
 }
 
-
 .experience-icon {
     font-size: 65px;
-
     color: var(--blue);
-
     line-height: 1.2;
-
     margin-bottom: 20px;
 }
 
-
 .step-label {
     font-size: 10px;
-
     letter-spacing: 2px;
-
     margin-bottom: 10px;
 }
 
-
 .experience-item h3 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 30px;
-
     font-weight: 400;
-
     color: var(--heading-red);
-
     margin-bottom: 15px;
 }
 
-
 .experience-item p:not(.step-label) {
     font-size: 14px;
-
     line-height: 1.8;
 }
 
-
-/* =========================
-   11. FEATURED LOCATIONS
-   ========================= */
-
+/* 12. Featured Locations */
 .locations-section {
     padding: 85px 60px;
-
     text-align: center;
-
     background-color: var(--light-cream);
-
     border-top: 1px solid var(--border);
 }
 
-
-.locations-section h2 {
-    color: var(--heading-red);
-}
-
-
-/* Locations Grid */
-
 .locations-grid {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
     gap: 30px;
-
     max-width: 1300px;
-
     margin: 40px auto;
 }
 
-
-/* Individual Location */
-
 .location-item {
     display: block;
-
     color: var(--dark);
-
     text-decoration: none;
-
     text-align: left;
 }
 
-
-/* Location Photograph */
-
 .location-photo {
     width: 100%;
-
     aspect-ratio: 4 / 5;
-
     overflow: hidden;
-
     background-color: var(--blue);
 }
 
-
 .location-photo img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
     transition: transform 0.5s ease;
 }
-
-
-/* Image zoom animation */
 
 .location-item:hover img {
     transform: scale(1.06);
 }
 
-
 .location-item h3 {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 25px;
-
     font-weight: 400;
-
     color: var(--blue);
-
-    margin-top: 18px;
-
-    margin-bottom: 8px;
+    margin: 18px 0 8px;
 }
-
 
 .location-item p {
     font-size: 13px;
-
     line-height: 1.6;
 }
 
-
-/* =========================
-   12. COMMUNITY WALL
-   ========================= */
-
-.community-section {
-    padding: 90px 60px;
-
-    text-align: center;
-
-    background-color: var(--cream);
-}
-
-
-.community-section h2 {
-    color: var(--heading-red);
-}
-
-
-/* Community Notes Layout */
-
+/* 13. Community Wall */
 .community-notes {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
     gap: 35px;
-
     max-width: 850px;
-
     margin: 50px auto;
 }
 
-
-/* Individual Paper Note */
-
 .paper-note {
     display: flex;
-
     flex-direction: column;
-
     min-height: 235px;
-
     padding: 25px;
-
     color: var(--dark);
-
     text-align: left;
-
     box-shadow: 5px 7px 0 rgba(0, 0, 0, 0.1);
-
     transition: transform 0.3s ease;
 }
 
-
 .paper-note > span {
     font-size: 35px;
-
     margin-bottom: 15px;
 }
 
-
 .paper-note > p {
     font-family: "Playfair Display", Georgia, serif;
-
     font-size: 23px;
-
     line-height: 1.4;
-
     margin-bottom: 25px;
 }
 
-
 .paper-note small {
     display: block;
-
     font-size: 10px;
-
     margin-top: auto;
-
     padding-top: 15px;
-
     border-top: 1px solid currentColor;
 }
 
-
-/* Blue Note */
-
+/* Note Colours */
 .note-blue {
     background-color: var(--blue);
-
     transform: rotate(-5deg);
 }
 
-
-/* Coral Note */
-
 .note-coral {
     background-color: var(--coral);
-
     transform: rotate(5deg);
 }
 
-
-/* Cream Note */
-
 .note-cream {
     background-color: var(--light-cream);
-
     border: 1px solid var(--border);
-
     transform: rotate(-3deg);
 }
-
-
-/* Note hover animation */
 
 .paper-note:hover {
     transform: rotate(0deg) translateY(-7px);
 }
 
-
-/* =========================
-   13. SIMPLE FOOTER
-   ========================= */
-
+/* 14. Footer */
 .simple-footer {
     background-color: var(--cream);
-
     color: var(--dark);
-
     text-align: center;
-
     padding: 22px 15px;
-
     font-size: 11px;
-
     border-top: 1px solid var(--border);
-
     letter-spacing: 1px;
 }
 
-
-/* =========================
-   14. LOADING MESSAGE
-   ========================= */
-
+/* 15. Loading Message */
 .home-page #loadingMessage {
     color: var(--dark);
-
     text-align: center;
-
     padding: 40px;
-
     font-size: 14px;
 }
 
-
-/* =========================
-   15. ACCESSIBILITY
-   ========================= */
-
+/* 16. Accessibility */
 .home-page a:focus-visible,
 .home-page button:focus-visible {
     outline: 2px solid currentColor;
-
     outline-offset: 5px;
 }
 
-
-/* ==================================================
-   16. RESPONSIVE DESIGN
-   ================================================== */
-
-
-/* =========================
-   SMALLER DESKTOP SCREENS
-   ========================= */
-
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
 @media screen and (max-width: 1100px) {
 
     .home-page .main-navbar {
         padding: 20px;
-
         gap: 15px;
     }
 
@@ -995,7 +564,6 @@ body.home-page {
 
     .intro-section {
         padding: 80px 40px;
-
         gap: 30px;
     }
 
@@ -1006,45 +574,30 @@ body.home-page {
     .experience-grid {
         gap: 25px;
     }
-
 }
 
-
-/* =========================
-   TABLETS AND MOBILE DEVICES
-   ========================= */
-
+/* Tablets */
 @media screen and (max-width: 800px) {
-
-    /* Responsive Navigation */
-
     .home-page .main-navbar {
         grid-template-columns: 1fr 1fr;
-
         gap: 18px;
-
         padding: 20px 15px;
     }
 
     .home-page .main-navbar .logo {
         grid-column: 1 / -1;
-
         grid-row: 1;
-
         text-align: center;
-
         font-size: 32px;
     }
 
     .home-page .nav-left {
         grid-column: 1;
-
         grid-row: 2;
     }
 
     .home-page .nav-right {
         grid-column: 2;
-
         grid-row: 2;
     }
 
@@ -1053,26 +606,16 @@ body.home-page {
         flex-wrap: wrap;
     }
 
-
-    /* Welcome Section */
-
     .welcome-section {
         padding: 35px 20px;
     }
-
-
-    /* Hero Banner */
 
     .hero-banner {
         height: 360px;
     }
 
-
-    /* Introduction Section */
-
     .intro-section {
         gap: 20px;
-
         padding: 60px 25px;
     }
 
@@ -1088,9 +631,6 @@ body.home-page {
         font-size: 55px;
     }
 
-
-    /* About Section */
-
     .about-section {
         grid-template-columns: 1fr;
     }
@@ -1103,17 +643,11 @@ body.home-page {
         min-height: 400px;
     }
 
-
-    /* General Section Spacing */
-
     .experience-section,
     .locations-section,
     .community-section {
         padding: 60px 30px;
     }
-
-
-    /* Experience Section */
 
     .experience-grid {
         gap: 15px;
@@ -1127,10 +661,8 @@ body.home-page {
         font-size: 23px;
     }
 
-
-    /* Locations */
-
-    .locations-grid {
+    .locations-grid,
+    .community-notes {
         gap: 20px;
     }
 
@@ -1138,34 +670,18 @@ body.home-page {
         font-size: 20px;
     }
 
-
-    /* Community Wall */
-
-    .community-notes {
-        gap: 20px;
-    }
-
     .paper-note {
         padding: 18px;
-
         min-height: 210px;
     }
 
     .paper-note > p {
         font-size: 18px;
     }
-
 }
 
-
-/* =========================
-   SMALL MOBILE DEVICES
-   ========================= */
-
+/* Mobile Devices */
 @media screen and (max-width: 550px) {
-
-    /* Navigation */
-
     .home-page .main-navbar .logo {
         font-size: 27px;
     }
@@ -1180,9 +696,6 @@ body.home-page {
         font-size: 10px;
     }
 
-
-    /* Welcome Section */
-
     .welcome-section {
         padding: 30px 20px;
     }
@@ -1195,45 +708,33 @@ body.home-page {
         font-size: 12px;
     }
 
-
-    /* Hero Banner */
-
     .hero-banner {
         height: 280px;
     }
 
-
-    /* Introduction */
-
     .intro-section {
         grid-template-columns: 1fr 1fr;
-
         gap: 25px;
-
         padding: 45px 25px;
     }
 
     .intro-content {
         grid-column: 1 / -1;
-
         grid-row: 1;
     }
 
     .photo-left {
         grid-column: 1;
-
         grid-row: 2;
     }
 
     .photo-right {
         grid-column: 2;
-
         grid-row: 2;
     }
 
     .intro-description {
         max-width: 270px;
-
         margin-left: auto;
         margin-right: auto;
     }
@@ -1241,9 +742,6 @@ body.home-page {
     .intro-content h1 {
         font-size: 38px;
     }
-
-
-    /* About Section */
 
     .about-content {
         padding: 50px 25px;
@@ -1253,43 +751,28 @@ body.home-page {
         min-height: 330px;
     }
 
-
-    /* Experience Section */
+    .experience-grid,
+    .locations-grid,
+    .community-notes {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
 
     .experience-grid {
-        grid-template-columns: 1fr;
-
         gap: 25px;
     }
 
     .experience-item {
         max-width: 260px;
-
         margin: 0 auto;
-    }
-
-
-    /* Locations Section */
-
-    .locations-grid {
-        grid-template-columns: 1fr;
-
-        gap: 30px;
     }
 
     .location-photo {
         aspect-ratio: 4 / 3;
     }
 
-
-    /* Community Wall */
-
     .community-notes {
-        grid-template-columns: 1fr;
-
         max-width: 260px;
-
-        gap: 30px;
     }
 
     .paper-note {
@@ -1300,28 +783,17 @@ body.home-page {
         font-size: 23px;
     }
 
-
-    /* Simple Footer */
-
     .simple-footer {
         font-size: 10px;
     }
-
 }
 
-
-/* =========================
-   REDUCED MOTION
-   ========================= */
-
+/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-
     .home-page *,
     .home-page *::before,
     .home-page *::after {
         transition: none !important;
-
         animation: none !important;
     }
-
 }
