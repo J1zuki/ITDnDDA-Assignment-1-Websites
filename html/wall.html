@@ -5,11 +5,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Locations — starryJCO · CampusWall AR</title>
+    <title>Community Wall — starryCJ · CampusWall AR</title>
 
-    <!-- Main & Locations CSS -->
+    <!-- Main & Wall CSS -->
     <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/locations.css" />
+    <link rel="stylesheet" href="../css/wall.css" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
     />
 </head>
 
-<body class="locations-page">
+<body class="wall-page">
     <div class="website-container">
         <!-- =========================
              1. NAVIGATION BAR
@@ -28,7 +28,7 @@
         <header class="main-navbar">
             <nav class="nav-left" aria-label="Campus navigation">
                 <a href="about.html">About Us</a>
-                <a href="locations.html" class="active" aria-current="page">Locations</a>
+                <a href="locations.html">Locations</a>
             </nav>
 
             <a href="home.html" class="logo" aria-label="CampusWall AR Home">
@@ -36,88 +36,125 @@
             </a>
 
             <nav class="nav-right" aria-label="Community navigation">
-                <a href="wall.html">Community Wall</a>
+                <a href="wall.html" class="active" aria-current="page">Community Wall</a>
                 <a href="profile.html">Profile</a>
             </nav>
         </header>
 
         <main>
             <!-- Page Header -->
-            <section class="loc-header">
-                <p class="loc-eyebrow">NGEE ANN POLYTECHNIC · AR TARGET SPOTS</p>
-                <h1>CAMPUS LOCATIONS</h1>
+            <section class="wall-header">
+                <p class="wall-eyebrow">STARRYCJ · STUDENT CORKBOARD</p>
+                <h1>COMMUNITY WALL</h1>
+                <p class="wall-subtitle">
+                    Scroll through notes pinned by students across campus and click any note to read it up close.
+                </p>
             </section>
 
-            <!-- 3 Horizontal Poster Cards -->
-            <section class="loc-list-section" aria-label="Active campus locations">
-                <!-- 1. Food Club -->
-                <article class="loc-card">
-                    <div class="loc-media">
-                        <img src="../images/food-club.jpg" alt="Food Club poster at Ngee Ann Polytechnic" />
-                    </div>
-                    <div class="loc-details">
-                        <h2>FOOD CLUB</h2>
-                        <p><strong>Location Address:</strong> 535 Clementi Rd, Block 22, Singapore 599489</p>
-                        <p><strong>Opening Hours:</strong> Mon–Fri: 7:30 AM – 7:30 PM · Sat–Sun: Closed</p>
-                    </div>
-                </article>
+            <!-- Corkboard + Note Viewer -->
+            <section class="wall-board-layout" aria-label="Student notes corkboard and viewer">
+                <!-- Wooden-Framed Corkboard (scrollable notes) -->
+                <div class="corkboard-frame">
+                    <div class="corkboard-surface" role="region" aria-label="Scrollable student notes">
+                        <div class="notes-grid" id="notesGrid">
+                            <button
+                                type="button"
+                                class="postit-note note-cream is-selected"
+                                data-category="STUDY TIP"
+                                data-location="Lien Ying Chow Library · Level 3"
+                                data-author="— Amina, Year 2 ICT"
+                                data-message="Try the 45-minute focus block and 10-minute stretch away from your screen. Reviewing key terms out loud before sleeping helps way more than cramming all night."
+                            >
+                                <span class="pin-head pin-red" aria-hidden="true"></span>
+                                <span class="note-tag">STUDY TIP</span>
+                                <p class="note-preview">45-minute focus block + 10-min stretch away from your screen.</p>
+                                <small class="note-meta">Library · Click to view</small>
+                            </button>
 
-                <!-- 2. Library -->
-                <article class="loc-card loc-card--reverse">
-                    <div class="loc-media">
-                        <img src="../images/library.jpg" alt="Library poster at Ngee Ann Polytechnic" />
-                    </div>
-                    <div class="loc-details">
-                        <h2>LIBRARY</h2>
-                        <p><strong>Location Address:</strong> 535 Clementi Rd, #02-01 (Level 2 – 5, Block 1 Admin Building), Singapore 599489</p>
-                        <p><strong>Opening Hours:</strong> Mon–Fri: 8:30 AM – 7:00 PM (Term) · 9:00 AM – 6:00 PM (Break / Vacation) · Sat–Sun &amp; Public Holidays: Closed</p>
-                    </div>
-                </article>
+                            <button
+                                type="button"
+                                class="postit-note note-blue"
+                                data-category="SCHOOL LIFE"
+                                data-location="Atrium · Ground Floor"
+                                data-author="— Ethan, Year 1 Media"
+                                data-message="If you're stuck between lectures or waiting for a group meeting, grab a quiet corner near the atrium and jot down your next three small tasks for the day."
+                            >
+                                <span class="pin-head pin-gold" aria-hidden="true"></span>
+                                <span class="note-tag">SCHOOL LIFE</span>
+                                <p class="note-preview">Break big assignments into three tiny steps before your next class.</p>
+                                <small class="note-meta">Atrium · Click to view</small>
+                            </button>
 
-                <!-- 3. Atrium -->
-                <article class="loc-card">
-                    <div class="loc-media">
-                        <img src="../images/atrium.jpg" alt="Atrium poster at Ngee Ann Polytechnic" />
-                    </div>
-                    <div class="loc-details">
-                        <h2>ATRIUM</h2>
-                        <p><strong>Location Address:</strong> 535 Clementi Rd, Ground Floor, Block 1 Admin Building, Singapore 599489</p>
-                        <p><strong>Opening Hours:</strong> Mon–Fri: 6:00 AM – 10:00 PM · Sat: 6:00 AM – 5:00 PM · Sun &amp; Public Holidays: Closed</p>
-                    </div>
-                </article>
-            </section>
+                            <button
+                                type="button"
+                                class="postit-note note-coral"
+                                data-category="STUDY TIP"
+                                data-location="Food Club · Study Corner"
+                                data-author="— Mei Ling, Year 3 Design"
+                                data-message="Color-code your lecture slides only for main ideas and edge cases—if everything is highlighted, nothing stands out during revision week."
+                            >
+                                <span class="pin-head pin-blue" aria-hidden="true"></span>
+                                <span class="note-tag">STUDY TIP</span>
+                                <p class="note-preview">Highlight only key ideas and tricky exceptions—not the whole page.</p>
+                                <small class="note-meta">Food Club · Click to view</small>
+                            </button>
 
-            <!-- =========================
-                 UPCOMING PLACES
-                 ========================= -->
-            <section class="upcoming-section" aria-labelledby="upcomingHeading">
-                <div class="upcoming-header">
-                    <p class="loc-eyebrow">EXPANDING ACROSS CAMPUS</p>
-                    <h2 id="upcomingHeading">UPCOMING PLACES</h2>
-                    <p class="upcoming-subtitle">
-                        More Ngee Ann Polytechnic AR target spots are on the way—stay tuned as starryCJ grows across campus.
-                    </p>
+                            <button
+                                type="button"
+                                class="postit-note note-cream"
+                                data-category="ENCOURAGEMENT"
+                                data-location="Lien Ying Chow Library · Level 4"
+                                data-author="— Rayan, Year 2"
+                                data-message="Even if today's progress felt slow, debugging one error or finishing one summary page still counts. Take water breaks and keep going!"
+                            >
+                                <span class="pin-head pin-red" aria-hidden="true"></span>
+                                <span class="note-tag">ENCOURAGEMENT</span>
+                                <p class="note-preview">Slow progress is still real progress—take a sip of water and breathe.</p>
+                                <small class="note-meta">Library · Click to view</small>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="postit-note note-blue"
+                                data-category="STUDY TIP"
+                                data-location="Atrium · Walkway"
+                                data-author="— Chloe, Year 1"
+                                data-message="Teach a concept to a friend in plain words without looking at your notes. Any part you stumble on is what to review next."
+                            >
+                                <span class="pin-head pin-gold" aria-hidden="true"></span>
+                                <span class="note-tag">STUDY TIP</span>
+                                <p class="note-preview">Explain it simply without notes—where you pause shows what to revise.</p>
+                                <small class="note-meta">Atrium · Click to view</small>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="postit-note note-coral"
+                                data-category="SCHOOL LIFE"
+                                data-location="Food Club"
+                                data-author="— Tariq, Year 2"
+                                data-message="Pack a backup charger or power bank on lab days, and save your work in two places before wrapping up late sessions."
+                            >
+                                <span class="pin-head pin-blue" aria-hidden="true"></span>
+                                <span class="note-tag">SCHOOL LIFE</span>
+                                <p class="note-preview">Bring a power bank on lab days and back up your files early.</p>
+                                <small class="note-meta">Food Club · Click to view</small>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="upcoming-grid">
-                    <article class="upcoming-card">
-                        <span class="upcoming-badge">COMING SOON</span>
-                        <h3>MAKAN PLACE</h3>
-                        <p>535 Clementi Rd, Block 51 · Ngee Ann Polytechnic</p>
-                    </article>
-
-                    <article class="upcoming-card">
-                        <span class="upcoming-badge">COMING SOON</span>
-                        <h3>SPORTS COMPLEX</h3>
-                        <p>535 Clementi Rd, Block 16 · Ngee Ann Polytechnic</p>
-                    </article>
-
-                    <article class="upcoming-card">
-                        <span class="upcoming-badge">COMING SOON</span>
-                        <h3>CONVENTION CENTRE</h3>
-                        <p>535 Clementi Rd, Block 27 · Ngee Ann Polytechnic</p>
-                    </article>
-                </div>
+                <!-- Selected Note Viewer Panel -->
+                <aside class="note-viewer-panel" aria-live="polite" aria-label="Selected note viewer">
+                    <div class="viewer-card">
+                        <span class="viewer-badge" id="viewerCategory">STUDY TIP</span>
+                        <h2 id="viewerLocation">Lien Ying Chow Library · Level 3</h2>
+                        <blockquote class="viewer-message" id="viewerMessage">
+                            Try the 45-minute focus block and 10-minute stretch away from your screen. Reviewing key terms out loud before sleeping helps way more than cramming all night.
+                        </blockquote>
+                        <p class="viewer-author" id="viewerAuthor">— Amina, Year 2 ICT</p>
+                    </div>
+                </aside>
             </section>
         </main>
 
@@ -128,6 +165,28 @@
             © CampusWall AR · Leave your mark.
         </footer>
     </div>
+
+    <script>
+        (function () {
+            const notes = document.querySelectorAll(".postit-note");
+            const categoryEl = document.getElementById("viewerCategory");
+            const locationEl = document.getElementById("viewerLocation");
+            const messageEl = document.getElementById("viewerMessage");
+            const authorEl = document.getElementById("viewerAuthor");
+
+            notes.forEach((note) => {
+                note.addEventListener("click", () => {
+                    notes.forEach((item) => item.classList.remove("is-selected"));
+                    note.classList.add("is-selected");
+
+                    categoryEl.textContent = note.dataset.category || "NOTE";
+                    locationEl.textContent = note.dataset.location || "CampusWall AR";
+                    messageEl.textContent = note.dataset.message || "";
+                    authorEl.textContent = note.dataset.author || "";
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
