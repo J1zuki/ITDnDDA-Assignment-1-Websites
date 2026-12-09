@@ -1,192 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — CampusWall AR</title>
-  <link rel="stylesheet" href="about.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About Us — CampusWall AR</title>
+
+    <!-- Main, Home & About CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/about.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,700&display=swap"
+        rel="stylesheet"
+    />
 </head>
-<body>
-  <header class="topbar">
-    <nav class="nav-links" aria-label="Primary">
-      <a href="home.html">HOME</a>
-      <a href="about.html" class="active">ABOUT US</a>
-      <a href="locations.html">LOCATIONS</a>
-    </nav>
-    <a href="home.html" class="brand-logo">CampusWall <span>AR.</span></a>
-    <nav class="nav-links" aria-label="Secondary">
-      <a href="community.html">COMMUNITY WALL</a>
-      <a href="profile.html">PROFILE</a>
-    </nav>
-  </header>
 
-  <main>
-    <!-- Hero Banner (matches top photo + bold display title) -->
-    <section class="hero">
-      <div class="hero-media">
-        <!-- Replace with your own campus/AR image -->
-        <img src="../assets/campus-hero.jpg" alt="Students exploring CampusWall AR on campus" />
-        <div class="hero-overlay">
-          <p class="hero-eyebrow" id="hero-eyebrow">ABOUT CAMPUSWALL AR</p>
-          <h1 class="hero-title" id="hero-title">BEHIND THE WALL</h1>
-          <p class="hero-subtitle" id="hero-subtitle">
-            Turning everyday campus corners—from the library and atrium to quiet study spots—into shared AR stories.
-          </p>
-        </div>
-      </div>
-    </section>
+<body class="about-page">
+    <div class="website-container">
+        <!-- =========================
+             1. NAVIGATION BAR
+             ========================= -->
+        <header class="main-navbar">
+            <nav class="nav-left" aria-label="Campus navigation">
+                <a href="about.html" class="active" aria-current="page">About Us</a>
+                <a href="locations.html">Locations</a>
+            </nav>
 
-    <!-- Intro Story + Pinned Note Card (matches 2-column bio + tilted photo/quote card) -->
-    <section class="story-section">
-      <div class="story-grid">
-        <div class="story-copy">
-          <p class="script-kicker" id="story-greeting">hi there,</p>
-          <h2 class="display-heading" id="story-heading">WE'RE CAMPUSWALL AR</h2>
-          <div id="story-paragraphs">
-            <p>
-              CampusWall AR started from a simple idea: every corner of campus holds memories, late-night study wins, and quiet encouragement that usually goes unseen once the day ends.
-            </p>
-            <p>
-              Instead of keeping notes buried in chat threads, we built an augmented reality experience where students can scan real spots—like the library, atrium, or study areas—to uncover hidden notes and pin encouraging messages for the next person walking by.
-            </p>
-            <p>
-              Whether you're hunting for a calm corner to revise or leaving a quick post-it tip before finals, CampusWall AR makes familiar campus spaces feel a little warmer and more connected.
-            </p>
-          </div>
-        </div>
+            <a href="home.html" class="logo" aria-label="CampusWall AR Home">
+                CampusWall<span> AR.</span>
+            </a>
 
-        <aside class="pinned-card" aria-label="Featured campus note">
-          <span class="pin-badge" id="pinned-badge">PINNED NOTE</span>
-          <img
-            class="pinned-photo"
-            src="../assets/library-note.jpg"
-            alt="Post-it notes and study notes on campus"
-          />
-          <blockquote class="pinned-quote" id="pinned-quote">
-            "A small note left on a quiet table or shared through AR can turn a stressful campus day around—sometimes knowing someone else was right here figuring things out too is all you need."
-          </blockquote>
-          <p class="pinned-author" id="pinned-author">— CampusWall Community, Library &amp; Atrium</p>
-        </aside>
-      </div>
-    </section>
+            <nav class="nav-right" aria-label="Community navigation">
+                <a href="wall.html">Community Wall</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+        </header>
 
-    <!-- Scrolling Marquee Strip (matches horizontal ribbon divider) -->
-    <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track">
-        <span>EVERY PLACE HAS A STORY</span>
-        <span>·</span>
-        <span>EXPLORE · DISCOVER · CONNECT</span>
-        <span>·</span>
-        <span>LIBRARY · ATRIUM · STUDY AREAS</span>
-        <span>·</span>
-        <span>LEAVE A NOTE FOR SOMEONE TODAY</span>
-        <span>·</span>
-        <span>EVERY PLACE HAS A STORY</span>
-        <span>·</span>
-        <span>EXPLORE · DISCOVER · CONNECT</span>
-        <span>·</span>
-        <span>LIBRARY · ATRIUM · STUDY AREAS</span>
-        <span>·</span>
-      </div>
+        <main>
+            <!-- Hero Banner -->
+            <section class="about-hero">
+                <div class="about-hero-media">
+                    <img src="../images/hero.jpg" alt="Students exploring CampusWall AR on campus" />
+                    <div class="about-hero-overlay">
+                        <p class="about-hero-eyebrow">ABOUT CAMPUSWALL AR</p>
+                        <h1 class="about-hero-title">BEHIND THE WALL</h1>
+                        <p class="about-hero-subtitle">
+                            Turning everyday campus corners—from the library and atrium to quiet study spots—into shared AR stories.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Story + Pinned Note Card -->
+            <section class="about-story-section">
+                <div class="about-story-grid">
+                    <div class="about-story-copy">
+                        <p class="about-script-kicker">hi there,</p>
+                        <h2 class="about-display-heading">WE'RE CAMPUSWALL AR</h2>
+                        <p>
+                            CampusWall AR started from a simple idea: every corner of campus holds memories, late-night study wins, and quiet encouragement that usually goes unseen once the day ends.
+                        </p>
+                        <p>
+                            Instead of keeping notes buried in chat threads, we built an augmented reality experience where students can scan real spots—like the library, atrium, or study areas to uncover hidden notes and pin encouraging messages for the next person walking by.
+                        </p>
+                        <p>
+                            Whether you're hunting for a calm corner to revise or leaving a quick post-it tip before finals, CampusWall AR makes familiar campus spaces feel a little warmer and more connected.
+                        </p>
+                    </div>
+
+                    <aside class="about-pinned-card" aria-label="Featured campus note">
+                        <span class="about-pin-badge">PINNED NOTE</span>
+                        <img
+                            class="about-pinned-photo"
+                            src="../images/library.jpg"
+                            alt="Post-it notes and study notes on campus"
+                        />
+                        <blockquote class="about-pinned-quote">
+                            "A small note left on a quiet table or shared through AR can turn a stressful campus day around, sometimes knowing someone else was right here figuring things out too is all you need."
+                        </blockquote>
+                        <p class="about-pinned-author">— CampusWall Community, Library &amp; Atrium</p>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Marquee Strip -->
+            <div class="about-marquee-strip" aria-hidden="true">
+                <div class="about-marquee-track">
+                    <span>EVERY PLACE HAS A STORY · EXPLORE · DISCOVER · CONNECT · LIBRARY · ATRIUM · STUDY AREAS · LEAVE A NOTE FOR SOMEONE TODAY · </span>
+                    <span>EVERY PLACE HAS A STORY · EXPLORE · DISCOVER · CONNECT · LIBRARY · ATRIUM · STUDY AREAS · LEAVE A NOTE FOR SOMEONE TODAY · </span>
+                </div>
+            </div>
+
+            <!-- 3-Step Timeline -->
+            <section class="about-timeline-section">
+                <h2 class="about-timeline-heading">FROM IDEA TO CAMPUSWALL</h2>
+                <div class="about-timeline-grid">
+                    <article class="about-timeline-item">
+                        <div class="about-timeline-dot"></div>
+                        <p class="about-timeline-year">STEP 01</p>
+                        <h3>Scan &amp; Explore</h3>
+                        <p>Walk into familiar spots like the library or atrium and point your camera at designed Posters made by us to anchor AR content in the real world.</p>
+                    </article>
+                    <article class="about-timeline-item">
+                        <div class="about-timeline-dot"></div>
+                        <p class="about-timeline-year">STEP 02</p>
+                        <h3>Uncover Hidden Notes</h3>
+                        <p>Reveal location-based messages, study tips, and floating post-it reminders left by fellow students right where you stand.</p>
+                    </article>
+                    <article class="about-timeline-item">
+                        <div class="about-timeline-dot"></div>
+                        <p class="about-timeline-year">STEP 03</p>
+                        <h3>Pin Your Own Story</h3>
+                        <p>Drop a note of encouragement or a helpful tip onto the community wall so the next explorer finds a little spark of connection.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Bottom Split Feature -->
+            <section class="about-feature-split">
+                <div class="about-feature-image">
+                    <img src="../images/study-area.jpg" alt="Campus life and student community" />
+                </div>
+                <div class="about-feature-text">
+                    <p class="about-feature-kicker">BUILT FOR CAMPUS LIFE</p>
+                    <h2 class="about-feature-title">YOUR CAMPUS. YOUR STORY.</h2>
+                    <p class="about-feature-desc">
+                        Designed around real student routines—between lectures, group revisions, and quick breaks—so every visit feels personal and alive.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================
+             SIMPLE FOOTER
+             ========================= -->
+        <footer class="simple-footer">
+            © 2026 CampusWall AR · Leave your mark.
+        </footer>
     </div>
-
-    <!-- 3-Column Timeline / How It Works Band (matches dark horizontal line + 3 columns) -->
-    <section class="timeline-section">
-      <h2 class="timeline-heading" id="timeline-heading">FROM IDEA TO CAMPUSWALL</h2>
-      <div class="timeline-grid" id="timeline-grid">
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">STEP 01</p>
-          <h3>Scan &amp; Explore</h3>
-          <p>Walk into familiar spots like the library or atrium and point your camera at designated campus targets to anchor AR content in the real world.</p>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">STEP 02</p>
-          <h3>Uncover Hidden Notes</h3>
-          <p>Reveal location-based messages, study tips, and floating post-it reminders left by fellow students right where you stand.</p>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">STEP 03</p>
-          <h3>Pin Your Own Story</h3>
-          <p>Drop a note of encouragement or a helpful tip onto the community wall so the next explorer finds a little spark of connection.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Bottom Split Feature Band (matches bottom image + text block) -->
-    <section class="feature-split">
-      <div class="feature-image">
-        <img src="../assets/campus-feature.jpg" alt="Campus life and student community" />
-      </div>
-      <div class="feature-text">
-        <p class="feature-kicker" id="feature-eyebrow">BUILT FOR CAMPUS LIFE</p>
-        <h2 class="feature-title" id="feature-title">YOUR CAMPUS. YOUR STORY.</h2>
-        <p class="feature-desc" id="feature-desc">
-          Designed around real student routines—between lectures, group revisions, and quick breaks—so every visit feels personal and alive.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    fetch("about-content.json")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data) return;
-
-        if (data.hero) {
-          document.getElementById("hero-eyebrow").textContent = data.hero.eyebrow;
-          document.getElementById("hero-title").textContent = data.hero.title;
-          document.getElementById("hero-subtitle").textContent = data.hero.subtitle;
-        }
-
-        if (data.story) {
-          document.getElementById("story-greeting").textContent = data.story.greeting;
-          document.getElementById("story-heading").textContent = data.story.heading;
-          const pContainer = document.getElementById("story-paragraphs");
-          if (Array.isArray(data.story.paragraphs) && pContainer) {
-            pContainer.innerHTML = data.story.paragraphs
-              .map((text) => `<p>${text}</p>`)
-              .join("");
-          }
-          if (data.story.pinnedCard) {
-            document.getElementById("pinned-badge").textContent = data.story.pinnedCard.badge;
-            document.getElementById("pinned-quote").textContent = data.story.pinnedCard.quote;
-            document.getElementById("pinned-author").textContent = data.story.pinnedCard.author;
-          }
-        }
-
-        if (Array.isArray(data.marquee) && data.marquee.length) {
-          const repeated = [...data.marquee, ...data.marquee].join(" · ");
-          document.getElementById("marquee-track").innerHTML = `<span>${repeated}</span>`;
-        }
-
-        if (data.timeline && Array.isArray(data.timeline.items)) {
-          document.getElementById("timeline-heading").textContent = data.timeline.heading;
-          document.getElementById("timeline-grid").innerHTML = data.timeline.items
-            .map(
-              (item) => `
-              <article class="timeline-item">
-                <div class="timeline-dot"></div>
-                <p class="timeline-year">${item.year}</p>
-                <h3>${item.title}</h3>
-                <p>${item.description}</p>
-              </article>`
-            )
-            .join("");
-        }
-
-        if (data.feature) {
-          document.getElementById("feature-eyebrow").textContent = data.feature.eyebrow;
-          document.getElementById("feature-title").textContent = data.feature.title;
-          document.getElementById("feature-desc").textContent = data.feature.description;
-        }
-      })
-      .catch(() => {
-        // Fallback static HTML content remains visible if opened without a local server
-      });
-  </script>
 </body>
+
 </html>
