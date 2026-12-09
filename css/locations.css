@@ -1,0 +1,294 @@
+.locations-page {
+    --coral: #EF503E;
+    --cream: #FCEECC;
+    --blue: #456EAD;
+    --dark: #000000;
+    --light-cream: #FFF7E6;
+    --border: #C7B89E;
+    --heading-red: #B53525;
+}
+
+body.locations-page {
+    display: block;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+.locations-page .website-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background-color: var(--cream);
+    overflow: hidden;
+}
+
+.locations-page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================
+   1. NAVIGATION BAR
+   ========================= */
+
+.locations-page .main-navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 25px;
+    padding: 28px 45px;
+    background-color: var(--cream);
+    border-bottom: none;
+}
+
+.locations-page .nav-left,
+.locations-page .nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+.locations-page .nav-left a,
+.locations-page .nav-right a {
+    position: relative;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.locations-page .nav-left a:hover,
+.locations-page .nav-right a:hover,
+.locations-page .nav-left a.active,
+.locations-page .nav-right a.active {
+    color: var(--heading-red);
+}
+
+.locations-page .nav-left a::after,
+.locations-page .nav-right a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--coral);
+    transition: width 0.3s ease;
+}
+
+.locations-page .nav-left a:hover::after,
+.locations-page .nav-right a:hover::after,
+.locations-page .nav-left a.active::after,
+.locations-page .nav-right a.active::after {
+    width: 100%;
+}
+
+.locations-page .main-navbar .logo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 35px;
+    font-weight: 700;
+    font-style: italic;
+    text-align: center;
+    color: var(--coral);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+}
+
+.locations-page .logo span {
+    color: var(--blue);
+}
+
+.locations-page .main-navbar .logo:hover {
+    transform: scale(1.04);
+}
+
+/* =========================
+   2. HEADER & HORIZONTAL POSTER CARDS
+   ========================= */
+
+.locations-page .loc-header {
+    text-align: center;
+    padding: 48px 24px 24px;
+}
+
+.locations-page .loc-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.locations-page .loc-header h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 700;
+    color: var(--heading-red);
+}
+
+.locations-page .loc-list-section {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 24px 28px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.locations-page .loc-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 36px;
+    align-items: center;
+    background-color: var(--light-cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.locations-page .loc-card--reverse .loc-media {
+    order: 2;
+}
+
+.locations-page .loc-card--reverse .loc-details {
+    order: 1;
+}
+
+/* Horizontal aspect ratio tailored for your 3 landscape posters */
+.locations-page .loc-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--blue);
+}
+
+.locations-page .loc-details {
+    padding: 12px 16px;
+}
+
+.locations-page .loc-details h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 700;
+    color: var(--heading-red);
+    margin-bottom: 14px;
+}
+
+.locations-page .loc-details p {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+}
+
+.locations-page .loc-details p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+   3. FOOTER & RESPONSIVE
+   ========================= */
+
+.locations-page .simple-footer {
+    background-color: var(--cream);
+    color: var(--dark);
+    text-align: center;
+    padding: 22px 15px;
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+}
+
+@media screen and (max-width: 1100px) {
+    .locations-page .main-navbar {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .locations-page .main-navbar .logo {
+        font-size: 28px;
+    }
+
+    .locations-page .nav-left a,
+    .locations-page .nav-right a {
+        font-size: 10px;
+    }
+
+    .locations-page .nav-left,
+    .locations-page .nav-right {
+        gap: 12px;
+    }
+}
+
+@media screen and (max-width: 820px) {
+    .locations-page .loc-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .locations-page .loc-card--reverse .loc-media,
+    .locations-page .loc-card--reverse .loc-details {
+        order: initial;
+    }
+
+    .locations-page .main-navbar {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 20px 15px;
+    }
+
+    .locations-page .main-navbar .logo {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        text-align: center;
+        font-size: 32px;
+    }
+
+    .locations-page .nav-left {
+        grid-column: 1;
+        grid-row: 2;
+        flex-wrap: wrap;
+    }
+
+    .locations-page .nav-right {
+        grid-column: 2;
+        grid-row: 2;
+        flex-wrap: wrap;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .locations-page .main-navbar .logo {
+        font-size: 27px;
+    }
+
+    .locations-page .nav-left,
+    .locations-page .nav-right {
+        gap: 10px;
+    }
+
+    .locations-page .nav-left a,
+    .locations-page .nav-right a {
+        font-size: 10px;
+    }
+
+    .locations-page .simple-footer {
+        font-size: 10px;
+    }
+}
