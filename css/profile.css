@@ -1,0 +1,943 @@
+:root {
+    --background: #fcefcc;
+    --cream: #fcf6e5;
+    --red: #ae3029;
+    --coral: #e65c4c;
+    --pink: #f59b89;
+    --blue: #456f9d;
+    --pastel-blue: #b0c7e3;
+    --yellow: #f4ce79;
+    --black: #211e19;
+    --muted: #71675b;
+    --border: #d8c9aa;
+    --shadow: 5px 7px 0 rgba(101, 76, 39, 0.12);
+}
+
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--black);
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ================= NAVIGATION ================= */
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 32px 55px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.nav-link {
+    position: relative;
+    width: fit-content;
+    margin: auto;
+    padding: 10px 0;
+
+    font-family: "Playfair Display", serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--red);
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--coral);
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 33px;
+    font-weight: 700;
+    font-style: italic;
+    white-space: nowrap;
+    color: var(--coral);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+
+/* ================= PAGE HEADING ================= */
+.page-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 42px auto 42px;
+    padding: 0 20px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 19px;
+}
+
+.page-heading h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.page-description {
+    font-family: "Playfair Display", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: auto;
+}
+
+.loading-message {
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--blue);
+}
+
+
+/* ================= MAIN LAYOUT ================= */
+.profile-layout {
+    max-width: 1250px;
+    margin: 0 auto 90px;
+    padding: 0 25px;
+
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+
+/* ================= PROFILE SIDEBAR ================= */
+.profile-sidebar {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 30px 24px;
+    text-align: center;
+
+    position: sticky;
+    top: 25px;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #f7b6a5,
+        #f59b89,
+        #e48c79
+    );
+
+    border: 4px solid #fff7e8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Playfair Display", serif;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 48px;
+
+    box-shadow: 0 4px 12px rgba(100, 65, 40, 0.14);
+}
+
+.profile-sidebar h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--red);
+    font-size: 28px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.profile-email {
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    margin-bottom: 16px;
+}
+
+.student-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background: #eadfc4;
+    color: var(--blue);
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 30px;
+}
+
+.profile-bio {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* ================= STATISTICS ================= */
+.profile-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    padding: 20px 0;
+    margin: 25px 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat:first-child {
+    border-right: 1px solid var(--border);
+}
+
+.stat strong {
+    font-family: "Playfair Display", serif;
+    color: var(--red);
+    font-size: 27px;
+}
+
+.stat span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ================= SIDEBAR MENU ================= */
+.profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-button {
+    border: none;
+    background: transparent;
+    color: var(--black);
+
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 13px;
+
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 8px;
+
+    font-weight: 500;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.menu-button i {
+    width: 20px;
+    font-size: 16px;
+}
+
+.menu-button:hover {
+    background: #f3e6c9;
+}
+
+.menu-button.active {
+    background: #f7c2b5;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.logout-button {
+    color: var(--red);
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    margin-top: 10px;
+    padding-top: 20px;
+}
+
+
+/* ================= CONTENT PANELS ================= */
+.profile-panel {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 29px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 25px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.panel-header h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    color: var(--red);
+    font-weight: 700;
+}
+
+.section-description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: -10px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.section-icon {
+    color: var(--blue);
+    font-size: 20px;
+}
+
+
+/* ================= PROFILE FORM ================= */
+.form-row {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fffdf7;
+    color: var(--black);
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+input:disabled,
+textarea:disabled {
+    background: #f6efdd;
+    color: var(--muted);
+    opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(69, 111, 157, 0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* ================= BUTTONS ================= */
+.primary-button,
+.secondary-button,
+.danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: var(--red);
+    color: white;
+    border: 1px solid var(--red);
+}
+
+.primary-button:hover {
+    background: #8e231f;
+}
+
+.secondary-button {
+    background: #fae9c4;
+    border: 1px solid #e5cfa6;
+    color: var(--black);
+}
+
+.secondary-button:hover {
+    background: #f2d8a7;
+}
+
+.danger-button {
+    color: var(--red);
+    background: #fce1d7;
+    border: 1px solid #e8b0a4;
+}
+
+.danger-button:hover {
+    background: var(--red);
+    color: white;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ================= PINNED NOTES ================= */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.note-card {
+    position: relative;
+    padding: 27px 19px 16px;
+    min-height: 215px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 4px;
+    box-shadow: 3px 5px 8px rgba(68, 50, 27, 0.17);
+
+    transition: transform 0.2s ease;
+}
+
+.note-card:nth-child(odd) {
+    transform: rotate(-0.8deg);
+}
+
+.note-card:nth-child(even) {
+    transform: rotate(0.8deg);
+}
+
+.note-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+}
+
+.note-pink {
+    background: var(--pink);
+}
+
+.note-blue {
+    background: var(--pastel-blue);
+}
+
+.note-cream {
+    background: #fff9e8;
+}
+
+.note-yellow {
+    background: #f7d98d;
+}
+
+.push-pin {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffe092,
+        #e8ab35
+    );
+
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.note-card:nth-child(3n) .push-pin {
+    background: var(--red);
+}
+
+.note-card:nth-child(3n + 2) .push-pin {
+    background: var(--blue);
+}
+
+.note-category {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+}
+
+.note-message {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+    flex: 1;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.note-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 11px;
+    color: #413c35;
+    padding-bottom: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.note-actions {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(0, 0, 0, 0.13);
+    padding-top: 12px;
+}
+
+.note-action {
+    border: none;
+    background: transparent;
+    color: var(--black);
+
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px;
+}
+
+.note-action i {
+    margin-right: 5px;
+}
+
+.note-action:hover {
+    text-decoration: underline;
+}
+
+.delete-note {
+    color: #87231d;
+}
+
+
+/* ================= EMPTY STATE ================= */
+.empty-state {
+    text-align: center;
+    padding: 25px 15px 35px;
+}
+
+.empty-state > i {
+    font-size: 32px;
+    color: var(--blue);
+    margin-bottom: 18px;
+    transform: rotate(25deg);
+}
+
+.empty-state h3 {
+    color: var(--red);
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 340px;
+    margin: 0 auto 20px;
+}
+
+.empty-text {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+
+/* ================= CAMPUS LOCATIONS ================= */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.location-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: #f5ead0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+}
+
+.location-card > i {
+    color: var(--red);
+    font-size: 21px;
+}
+
+.location-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.location-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* ================= ACCOUNT SETTINGS ================= */
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 19px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-row:last-of-type {
+    border-bottom: none;
+    padding-bottom: 5px;
+}
+
+.setting-row h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.setting-row p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= EDIT NOTE MODAL ================= */
+.modal {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--cream);
+    color: var(--black);
+
+    width: min(500px, 92vw);
+    max-height: 90vh;
+    margin: auto;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.modal::backdrop {
+    background: rgba(37, 27, 19, 0.5);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    padding: 28px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    margin-bottom: 17px;
+}
+
+.close-button {
+    border: none;
+    background: transparent;
+    color: var(--red);
+    font-size: 29px;
+}
+
+
+/* ================= STATUS MESSAGES ================= */
+.status-message {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+.status-message.success {
+    color: #387045;
+}
+
+.status-message.error {
+    color: var(--red);
+}
+
+
+/* ================= FOOTER ================= */
+.footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 32px 20px;
+}
+
+.footer-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--coral);
+}
+
+.footer-logo span {
+    color: var(--blue);
+}
+
+.footer p {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.footer .copyright {
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1000px) {
+    .navbar {
+        padding: 25px;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .profile-panel {
+        padding: 22px;
+    }
+
+    .notes-grid,
+    .locations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .navbar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 20px 12px;
+    }
+
+    .logo {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 12px;
+        font-size: 32px;
+    }
+
+    .nav-link {
+        font-size: 10px;
+    }
+
+    .page-heading {
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+        padding: 0 17px;
+    }
+
+    .profile-sidebar {
+        position: static;
+    }
+
+    .profile-panel {
+        padding: 20px;
+    }
+
+    .panel-header h2 {
+        font-size: 22px;
+    }
+
+    .notes-grid,
+    .locations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 480px) {
+    .notes-grid,
+    .locations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .note-card {
+        min-height: 190px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+        font-size: 10px;
+    }
+
+    .page-description {
+        font-size: 13px;
+    }
+
+    .profile-panel {
+        padding: 18px;
+    }
+
+    .setting-row {
+        align-items: flex-start;
+    }
+}

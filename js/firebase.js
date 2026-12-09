@@ -1,10 +1,39 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+// Import Firebase App
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-import { getDatabase } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+// Import Firebase Authentication
+import {
+    getAuth,
+    onAuthStateChanged,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    updateProfile,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// CampusWall AR Firebase configuration
+
+// Import Firebase Realtime Database
+import {
+    getDatabase,
+    ref,
+    set,
+    get,
+    push,
+    update,
+    remove,
+    onValue,
+    query,
+    orderByChild,
+    equalTo,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+
+// CampusWall AR Firebase Configuration
 const firebaseConfig = {
     apiKey: "AIzaSyDs5UUo-uC6VkI154tU9mVC1IwCCh8bsnQ",
     authDomain: "itd-and-dda---assignment-1.firebaseapp.com",
@@ -15,14 +44,46 @@ const firebaseConfig = {
     appId: "1:740278820353:web:d7f3244e7f3a75d2d5ea00"
 };
 
-// Initialise Firebase
+
+// Initialise Firebase App
 const app = initializeApp(firebaseConfig);
+
 
 // Initialise Firebase Authentication
 const auth = getAuth(app);
 
+
 // Initialise Firebase Realtime Database
 const database = getDatabase(app);
 
-// Allow other JavaScript files to access Firebase
-export { app, auth, database };
+
+// ========================================
+// EXPORT FIREBASE SERVICES AND FUNCTIONS
+// ========================================
+export {
+    // Firebase services
+    app,
+    auth,
+    database,
+
+    // Authentication functions
+    onAuthStateChanged,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    updateProfile,
+    sendPasswordResetEmail,
+
+    // Realtime Database functions
+    ref,
+    set,
+    get,
+    push,
+    update,
+    remove,
+    onValue,
+    query,
+    orderByChild,
+    equalTo,
+    serverTimestamp
+};

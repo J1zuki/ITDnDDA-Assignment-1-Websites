@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>CampusWall AR - My Profile</title>
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- ================= NAVIGATION ================= -->
+    <header class="navbar">
+        <a href="./index.html" class="nav-link">
+            ABOUT US
+        </a>
+
+        <a href="./locations.html" class="nav-link">
+            LOCATIONS
+        </a>
+
+        <a href="./home.html" class="logo">
+            CampusWall <span>AR.</span>
+        </a>
+
+        <a href="./wall.html" class="nav-link">
+            COMMUNITY WALL
+        </a>
+
+        <a href="./profile.html" class="nav-link active">
+            PROFILE
+        </a>
+    </header>
+
+
+    <!-- ================= PAGE HEADING ================= -->
+    <section class="page-heading">
+        <p class="eyebrow">
+            STARRYCJ · STUDENT CORKBOARD
+        </p>
+
+        <h1>MY PROFILE</h1>
+
+        <p class="page-description">
+            Manage your account, view your pinned notes,
+            and keep track of your contributions on CampusWall AR.
+        </p>
+    </section>
+
+
+    <!-- Loading Message -->
+    <p id="loadingMessage" class="loading-message">
+        Loading your profile...
+    </p>
+
+
+    <!-- ================= PROFILE CONTENT ================= -->
+    <main class="profile-layout" id="profileContent" hidden>
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="profile-sidebar">
+            <!-- Profile Avatar -->
+            <div class="avatar" id="profileAvatar">
+                CW
+            </div>
+
+            <h2 id="displayName">
+                Campus Explorer
+            </h2>
+
+            <p id="displayEmail" class="profile-email"></p>
+
+            <span class="student-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Campus Member
+            </span>
+
+            <p id="displayBio" class="profile-bio">
+                Connecting with campus, one note at a time.
+            </p>
+
+
+            <!-- Profile Statistics -->
+            <div class="profile-stats">
+                <div class="stat">
+                    <strong id="totalNotes">0</strong>
+                    <span>Notes Posted</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="totalLocations">0</strong>
+                    <span>Locations</span>
+                </div>
+            </div>
+
+
+            <!-- Sidebar Navigation -->
+            <nav class="profile-menu">
+                <button class="menu-button active"
+                    data-section="detailsSection">
+
+                    <i class="fa-regular fa-user"></i>
+                    My Profile
+                </button>
+
+                <button class="menu-button"
+                    data-section="notesSection">
+
+                    <i class="fa-solid fa-thumbtack"></i>
+                    My Notes
+                </button>
+
+                <button class="menu-button"
+                    data-section="locationsSection">
+
+                    <i class="fa-solid fa-location-dot"></i>
+                    My Locations
+                </button>
+
+                <button class="menu-button"
+                    data-section="settingsSection">
+
+                    <i class="fa-solid fa-gear"></i>
+                    Account Settings
+                </button>
+
+                <button class="menu-button logout-button"
+                    id="logoutButton">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Log Out
+                </button>
+            </nav>
+        </aside>
+
+
+        <!-- ================= RIGHT CONTENT ================= -->
+        <div class="profile-main">
+            <!-- Profile Details -->
+            <section class="profile-panel" id="detailsSection">
+                <div class="panel-header">
+                    <h2>PROFILE DETAILS</h2>
+
+                    <button class="secondary-button"
+                        id="editProfileButton">
+
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-row">
+                        <label for="fullName">Full Name</label>
+
+                        <input type="text"
+                            id="fullName"
+                            placeholder="Enter your name"
+                            maxlength="60"
+                            required
+                            disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                            id="email"
+                            readonly
+                            disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="studentId">Student ID</label>
+
+                        <input type="text"
+                            id="studentId"
+                            maxlength="30"
+                            placeholder="Optional"
+                            disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="bio">About Me</label>
+
+                        <textarea id="bio"
+                            rows="3"
+                            maxlength="250"
+                            placeholder="Tell us a little about yourself..."
+                            disabled></textarea>
+                    </div>
+
+                    <div class="form-actions"
+                        id="profileActions"
+                        hidden>
+
+                        <button type="button"
+                            class="secondary-button"
+                            id="cancelProfileButton">
+
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                            class="primary-button"
+                            id="saveProfileButton">
+
+                            <i class="fa-solid fa-check"></i>
+                            Save Changes
+                        </button>
+                    </div>
+
+                    <p id="profileMessage"
+                        class="status-message"
+                        aria-live="polite"></p>
+                </form>
+            </section>
+
+
+            <!-- ================= MY PINNED NOTES ================= -->
+            <section class="profile-panel" id="notesSection">
+                <div class="panel-header">
+                    <h2>MY PINNED NOTES</h2>
+
+                    <a href="wall.html" class="text-link">
+
+                        Community Wall
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <p class="section-description">
+                    A collection of the notes you have shared across campus.
+                </p>
+
+                <div class="notes-grid" id="myNotes"></div>
+
+                <div class="empty-state" id="emptyNotes" hidden>
+                    <i class="fa-solid fa-thumbtack"></i>
+
+                    <h3>No pinned notes yet!</h3>
+
+                    <p>
+                        Share your first campus note and start
+                        contributing to the community.
+                    </p>
+
+                    <a href="wall.html" class="primary-button">
+                        Pin Your First Note
+                    </a>
+                </div>
+
+                <p id="notesMessage"
+                    class="status-message"
+                    aria-live="polite"></p>
+            </section>
+
+
+            <!-- ================= MY LOCATIONS ================= -->
+            <section class="profile-panel" id="locationsSection">
+                <div class="panel-header">
+
+                    <h2>MY CAMPUS LOCATIONS</h2>
+
+                    <i class="fa-solid fa-map-location-dot section-icon"></i>
+                </div>
+
+                <p class="section-description">
+                    Explore the campus locations you have contributed to.
+                </p>
+
+                <div class="locations-grid" id="myLocations"></div>
+
+                <p id="emptyLocations"
+                    class="empty-text"
+                    hidden>
+
+                    Your contributed locations will appear here.
+                </p>
+            </section>
+
+
+            <!-- ================= ACCOUNT SETTINGS ================= -->
+            <section class="profile-panel" id="settingsSection">
+                <div class="panel-header">
+                    <h2>ACCOUNT SETTINGS</h2>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Account Email</h3>
+
+                        <p id="settingsEmail"></p>
+
+                    </div>
+                    <i class="fa-regular fa-envelope section-icon"></i>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Member Since</h3>
+
+                        <p id="memberSince">—</p>
+                    </div>
+                    <i class="fa-regular fa-calendar section-icon"></i>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Reset Password</h3>
+
+                        <p>
+                            Receive a password reset link through your email.
+                        </p>
+                    </div>
+
+                    <button class="secondary-button"
+                        id="resetPasswordButton">
+
+                        Reset Password
+                    </button>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Log Out</h3>
+
+                        <p>
+                            Securely sign out of your CampusWall AR account.
+                        </p>
+                    </div>
+
+                    <button class="danger-button"
+                        id="settingsLogoutButton">
+
+                        Log Out
+                    </button>
+                </div>
+
+                <p id="settingsMessage"
+                    class="status-message"
+                    aria-live="polite"></p>
+            </section>
+        </div>
+    </main>
+
+
+    <!-- ================= EDIT NOTE POPUP ================= -->
+    <dialog id="editNoteModal" class="modal">
+        <div class="modal-content">
+            <div class="panel-header">
+                <h2>EDIT YOUR NOTE</h2>
+
+                <button id="closeModalButton"
+                    class="close-button"
+                    type="button"
+                    aria-label="Close">
+
+                    &times;
+                </button>
+            </div>
+
+            <form id="editNoteForm">
+                <label for="editCategory">Category</label>
+
+                <select id="editCategory" required>
+                    <option value="STUDY TIP">STUDY TIP</option>
+
+                    <option value="SCHOOL LIFE">SCHOOL LIFE</option>
+
+                    <option value="ENCOURAGEMENT">ENCOURAGEMENT</option>
+
+                    <option value="ANNOUNCEMENT">ANNOUNCEMENT</option>
+
+                    <option value="GENERAL">GENERAL</option>
+                </select>
+
+                <label for="editLocation">Campus Spot</label>
+
+                <input type="text"
+                    id="editLocation"
+                    maxlength="80"
+                    required>
+                <label for="editMessage">Your Note</label>
+
+                <textarea id="editMessage"
+                    rows="5"
+                    maxlength="500"
+                    required></textarea>
+
+                <div class="form-actions">
+                    <button type="button"
+                        id="cancelNoteButton"
+                        class="secondary-button">
+
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                        class="primary-button"
+                        id="saveNoteButton">
+
+                        Save Note
+                    </button>
+                </div>
+
+                <p id="editNoteStatus"
+                    class="status-message"
+                    aria-live="polite"></p>
+            </form>
+        </div>
+    </dialog>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <a href="./home.html" class="footer-logo">
+            CampusWall <span>AR.</span>
+        </a>
+
+        <p>
+            Connecting students, one note at a time.
+        </p>
+
+        <p class="copyright">
+            &copy; 2026 CampusWall AR · STARRYCJ.
+            All rights reserved.
+        </p>
+    </footer>
+
+    <script type="module" src="../js/profile.js"></script>
+</body>
+</html>
