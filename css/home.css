@@ -342,6 +342,19 @@ body.home-page {
     position: absolute;
 }
 
+/* Orange Text - About Section */
+.home-page .about-content,
+.home-page .about-content .brand-logo,
+.home-page .about-content .brand-tagline,
+.home-page .about-content p,
+.home-page .about-link {
+    color: #FFB347;
+}
+
+.home-page .about-link {
+    border-bottom-color: #FFB347;
+}
+
 /* 10. Shared Section Styling */
 .experience-section,
 .community-section {
