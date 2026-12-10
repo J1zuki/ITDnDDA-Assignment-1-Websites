@@ -1,8 +1,20 @@
 # ITDnDDA-Assignment-1-Websites
 Assignment for ITD and DDA Assignment 1 ,,  Year 2 Sem 2
-Github Link - https://github.com/J1zuki/ITDnDDA-Assignment-1-Websites
-Github Websites Link - https://j1zuki.github.io/ITDnDDA-Assignment-1-Websites/html/login.html
-Firebase Hoting Website Link - 
+
+
+# Github Link
+- https://github.com/J1zuki/ITDnDDA-Assignment-1-Websites
+
+---
+
+# Github Websites Link
+- https://j1zuki.github.io/ITDnDDA-Assignment-1-Websites/html/login.html
+
+---
+
+# Firebase Hosting Websites
+- 
+
 ---
 
 # CampusWallAR
