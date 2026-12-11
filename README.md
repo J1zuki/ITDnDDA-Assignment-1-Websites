@@ -118,20 +118,47 @@ Cylina
 1. AR image tracker set up 
 2. UI Overall Design concept
 3. App Logo design
-4. Website (About page, Location page, Community Wall page)
+4. Website - About page, Location page, Community Wall page
 5. Publish firebase realtime database
 
-Joyce
-1. 
+Joyce - Leader
+1. Firebase Set Up - Both Web and Andriod
+2. Firebase Hosting Websites
+3. Unity Set Up
+4. Unity UI Panels ,, Layout
+5. Coding for buttons ,, InputField
+6. Set Up Github
+7. Create Websites - Login ,, Sign Up ,, Home and Profile Page
+8. Submissions
 
 
 ## 7. Gen AI Declaration 
+Generative AI (Gemini) was used as a supporting development and documentation tool for this assignment under team supervision:
+
+- **Code Commenting & Readability:** Assisted in drafting clear comments and organizing code explanations across scripts/pages.
+
+- **Firebase Hosting & Configuration Fixes:** Helped troubleshoot deployment, hosting setup, and configuration issues for the companion web dashboard.
+
+- **Documentation & Proofreading:** Assisted in structuring this `README.md`, checking for typos/casing inconsistencies, and formatting project sections.
+
+
+
 Cylina 
 1. Fixing my AR tracking (for two images) - https://share.gemini.google/SU2v6mx6OM8i
 2. AI Logo reference - https://share.gemini.google/IQl15EIUJUF7 
 3. AI poster design reference - https://share.gemini.google/nPSgi4UbyUS5
-4. slow unity loading - https://share.gemini.google/CI9OrCrOCCBQ
+4. Slow unity loading - https://share.gemini.google/CI9OrCrOCCBQ
 5. Fix AR Corkboard - https://share.gemini.google/9Shar1zlWzOq
 
 Joyce
-1. 
+1. About Us Page ,, Color Text Change
+- https://chatgpt.com/g/g-p-68934afd0d0c8191a8c7000a7d4218ec-jizuki/shared/c/6b1a0d59-4b44-83ec-a581-b60ef3767b86?owner_user_id=user-CsRev4Dge7Z7l7QZl7iW9XHC
+
+2. Community Notes Page ,, Makes Note Stay without disappearing
+- https://chatgpt.com/g/g-p-68934afd0d0c8191a8c7000a7d4218ec-jizuki/shared/c/6b191cff-c24c-83ec-ad47-4965367b5d43?owner_user_id=user-CsRev4Dge7Z7l7QZl7iW9XHC
+
+3. Firebase Hosting Websites ,, Fix Error For Deploy
+- https://chatgpt.com/g/g-p-68934afd0d0c8191a8c7000a7d4218ec-jizuki/shared/c/6b192999-7d60-83ec-9f88-cfd3ffa3638b?owner_user_id=user-CsRev4Dge7Z7l7QZl7iW9XHC
+
+4. Convert Readme to a PDF
+- https://chatgpt.com/g/g-p-68934afd0d0c8191a8c7000a7d4218ec-jizuki/shared/c/6b1a3de4-2e28-83ec-8832-fa4d7f77113d?owner_user_id=user-CsRev4Dge7Z7l7QZl7iW9XHC
