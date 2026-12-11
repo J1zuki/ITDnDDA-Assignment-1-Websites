@@ -113,6 +113,8 @@ Users open the AR camera and can scan **up to 2 physical poster markers** around
 ## 5. Firebase Realtime Database Rules Structure
 ![alt text](./images/image-1.png)
 
+---
+
 ## 6. Team Workload Split
 Cylina
 1. AR image tracker set up 
@@ -141,7 +143,7 @@ Generative AI (Gemini) was used as a supporting development and documentation to
 
 - **Documentation & Proofreading:** Assisted in structuring this `README.md`, checking for typos/casing inconsistencies, and formatting project sections.
 
-
+-
 
 Cylina 
 1. Fixing my AR tracking (for two images) - https://share.gemini.google/SU2v6mx6OM8i
@@ -149,6 +151,8 @@ Cylina
 3. AI poster design reference - https://share.gemini.google/nPSgi4UbyUS5
 4. Slow unity loading - https://share.gemini.google/CI9OrCrOCCBQ
 5. Fix AR Corkboard - https://share.gemini.google/9Shar1zlWzOq
+
+-
 
 Joyce
 1. About Us Page ,, Color Text Change
