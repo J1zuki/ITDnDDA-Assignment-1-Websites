@@ -29,11 +29,11 @@ Assignment for ITD and DDA Assignment 1 ,,  Year 2 Sem 2
 4. [Setup & Installation](#setup--installation)
 5. [Firebase Realtime Database Structure](#firebase-realtime-database-structure)
 6. [Team Workload Split](#team-workload-split)
-7. [Submission Deliverables](#submission-deliverables)
+7. [GenAI Declaration](#genai-declaration)
 
 ---
 
-## Core Concept & Gameplay Loop
+## 1. Core Concept & Gameplay Loop
 
 ### 1. Start (`LoginScene` → `MainMenuScene`)
 * Users register or log in with email and password (`LoginScene`).
@@ -56,7 +56,7 @@ Users open the AR camera and can scan **up to 2 physical poster markers** around
 
 ---
 
-## System Architecture & Tech Stack
+## 2. System Architecture & Tech Stack
 
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Users open the AR camera and can scan **up to 2 physical poster markers** around
 
 ---
 
-## Project Structure & Key Scripts (`Assets/Scripts/`)
+## 3. Project Structure & Key Scripts (`Assets/Scripts/`)
 
 * `FirebaseManager.cs` — Initializes Firebase dependencies and database connections.
 * `MyAuthScript.cs` — Handles user registration, login, and authentication state.
@@ -81,7 +81,7 @@ Users open the AR camera and can scan **up to 2 physical poster markers** around
 
 ---
 
-## Setup & Installation
+## 4. Setup & Installation
 
 ### 1. Unity Mobile App (`CampusWallAR`)
 1. Open the project in **Unity** with **Android Build Support**, **AR Foundation**, and **ARCore XR Plugin** installed.
@@ -105,10 +105,33 @@ Users open the AR camera and can scan **up to 2 physical poster markers** around
 
 ---
 
-## Firebase Realtime Database Rules Structure
+## 5. Firebase Realtime Database Rules Structure
 ![alt text](./images/image.png)
 
 ---
 
-## Firebase Realtime Database Rules Structure
+## 5. Firebase Realtime Database Rules Structure
 ![alt text](./images/image-1.png)
+
+## 6. Team Workload Split
+Cylina
+1. AR image tracker set up 
+2. UI Overall Design concept
+3. App Logo design
+4. Website (About page, Location page, Community Wall page)
+5. Publish firebase realtime database
+
+Joyce
+1. 
+
+
+## 7. Gen AI Declaration 
+Cylina 
+1. Fixing my AR tracking (for two images) - https://share.gemini.google/SU2v6mx6OM8i
+2. AI Logo reference - https://share.gemini.google/IQl15EIUJUF7 
+3. AI poster design reference - https://share.gemini.google/nPSgi4UbyUS5
+4. slow unity loading - https://share.gemini.google/CI9OrCrOCCBQ
+5. Fix AR Corkboard - https://share.gemini.google/9Shar1zlWzOq
+
+Joyce
+1. 
